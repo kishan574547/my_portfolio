@@ -109,6 +109,7 @@ export const PROJECTS: Project[] = [
     image: "/smartsalon-two.png",
     tech: ["HTML", "CSS", "JavaScript", "EmailJS"],
     live: "https://smartsalon-two.vercel.app/",
+    repo: "https://github.com/kishan574547/smartsalon",
   },
   {
     name: "Pothole Detection System",
