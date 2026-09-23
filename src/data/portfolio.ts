@@ -111,12 +111,13 @@ export const PROJECTS: Project[] = [
     live: "https://smartsalon-two.vercel.app/",
   },
   {
-    name: "Smart Wedding Reminder",
+    name: "Pothole Detection System",
     blurb:
-      "Event reminder app that keeps wedding tasks, dates and guests organised with timely notifications and a responsive planner UI.",
-    image: "/smart-wedding-reminder.png",
-    tech: ["React", "TypeScript", "Tailwind CSS"],
-    live: "https://smart-wedding-reminder.vercel.app/",
+      "Real-time computer vision system that detects, localizes, and assesses pothole severity using YOLOv4-Tiny, OpenCV DNN, and FastAPI.",
+    image: "/pothole-detection-system.png",
+    tech: ["FastAPI", "OpenCV", "Python", "React", "Docker"],
+    live: "https://pothole-detection-system-five.vercel.app/",
+    repo: "https://github.com/kishan574547/pothole_detection_system",
   },
 ];
 

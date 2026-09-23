@@ -35,15 +35,16 @@ export function Projects() {
                         <Chip key={t}>{t}</Chip>
                       ))}
                     </div>
-                    <div className="mt-5 flex items-center gap-3">
+                    <div className="mt-6 flex flex-col gap-2.5">
                       {p.live ? (
                         <a
                           href={p.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-primary-glow hover:bg-primary/10 transition-colors"
+                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                          style={{ background: "var(--gradient-primary)" }}
                         >
-                          Live site <ArrowUpRight className="size-4" />
+                          Live demo <ArrowUpRight className="size-4" />
                         </a>
                       ) : null}
                       {p.repo ? (
@@ -51,9 +52,9 @@ export function Projects() {
                           href={p.repo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:bg-surface-2 hover:text-foreground transition-colors"
+                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-border bg-surface/70 px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2"
                         >
-                          <Github className="size-4" /> Code
+                          <Github className="size-4" /> View code
                         </a>
                       ) : null}
                     </div>
