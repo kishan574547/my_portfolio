@@ -94,6 +94,15 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    name: "AI Knowledge Agent Platform",
+    blurb:
+      "Enterprise multi-tenant RAG platform with isolated vector retrieval, SentenceTransformer embeddings, Google Gemini intelligence, and grounded document citations.",
+    image: "/ai-knowledge-agent.png",
+    tech: ["FastAPI", "React", "TypeScript", "PostgreSQL", "pgvector", "Gemini AI", "Supabase", "Tailwind CSS"],
+    live: "https://rag-ai-agents-platform.vercel.app",
+    repo: "https://github.com/kishan574547/AI-Knowledge-Agent-Platform",
+  },
+  {
     name: "Sri Sai Real Estate",
     blurb:
       "Real-estate platform with an admin portal to add, edit and delete listings, backed by a database and a searchable public catalogue.",

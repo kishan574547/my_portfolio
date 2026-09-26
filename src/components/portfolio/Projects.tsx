@@ -14,7 +14,7 @@ export function Projects() {
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {PROJECTS.map((p, i) => (
             <Reveal key={p.name} delay={i * 80}>
               <TiltCard className="h-full rounded-2xl">
