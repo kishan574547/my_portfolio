@@ -23,7 +23,6 @@ const education = [
   },
 ];
 
-
 export function About() {
   return (
     <section id="about" className="relative py-14 sm:py-16">
@@ -44,17 +43,17 @@ export function About() {
                 <span className="text-xs font-semibold tracking-[0.16em] uppercase">Who I am</span>
               </div>
               <p className="mt-4 text-left leading-7 text-pretty text-muted-foreground">
-                I&apos;m a third-year B.Tech student in Artificial Intelligence &amp; Data Science, focused on
-                agentic AI systems and full-stack engineering. My flagship project,{" "}
-                <span className="font-semibold text-foreground">RedoraAI</span>, is a personal AI executive
-                assistant with multi-agent routing, long-term memory and nine integrated productivity tools —
-                designed, built and deployed end to end.
+                I&apos;m a third-year B.Tech student in Artificial Intelligence &amp; Data Science,
+                focused on agentic AI systems and full-stack engineering. My flagship project,{" "}
+                <span className="font-semibold text-foreground">RedoraAI</span>, is a personal AI
+                executive assistant with multi-agent routing, long-term memory and nine integrated
+                productivity tools — designed, built and deployed end to end.
               </p>
               <p className="mt-4 text-left leading-7 text-pretty text-muted-foreground">
-                Alongside AI work I ship production web apps for real clients — a real-estate listing platform
-                with an admin portal, a salon booking system with automated email confirmations, and event
-                reminder tooling. On the data side I work with Python, Pandas and Scikit-learn on analytics and
-                fraud-detection models.
+                Alongside AI work I ship production web apps for real clients — a real-estate
+                listing platform with an admin portal, a salon booking system with automated email
+                confirmations, and event reminder tooling. On the data side I work with Python,
+                Pandas and Scikit-learn on analytics and fraud-detection models.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3 text-sm text-muted-foreground">
@@ -68,7 +67,6 @@ export function About() {
                   <GraduationCap className="size-4 text-primary-glow" /> CGPA 9.24
                 </span>
               </div>
-
             </TiltCard>
           </Reveal>
 
@@ -95,7 +93,7 @@ export function About() {
               <div className="grid grid-cols-2 gap-4">
                 {STATS.map((s) => (
                   <div key={s.label} className="glass-panel rounded-2xl p-5 text-center">
-                    <p className="font-display text-3xl font-bold text-gradient">
+                    <p className="font-display text-3xl font-bold text-primary-glow">
                       {s.value}
                       {s.suffix}
                     </p>

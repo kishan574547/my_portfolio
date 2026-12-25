@@ -4,7 +4,6 @@ export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Only enable on desktop/mouse pointer devices
     if (typeof window === "undefined" || window.matchMedia("(pointer: coarse)").matches) {
       return;
     }
@@ -23,21 +22,25 @@ export function CustomCursor() {
       mouseX = e.clientX;
       mouseY = e.clientY;
 
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest("#certifications")) {
+        isVisible = false;
+        cursorEl.style.opacity = "0";
+        return;
+      }
+
       if (!isVisible) {
         isVisible = true;
         cursorEl.style.opacity = "1";
       }
 
-      // Check hover targets
-      const target = e.target as HTMLElement | null;
       if (
         target &&
         (target.closest("a") ||
           target.closest("button") ||
           target.closest("input") ||
           target.closest("textarea") ||
-          target.closest("[role='button']") ||
-          target.closest(".glass-panel"))
+          target.closest("[role='button']"))
       ) {
         cursorEl.classList.add("cursor-hover");
       } else {
@@ -55,9 +58,8 @@ export function CustomCursor() {
       cursorEl.style.opacity = "1";
     };
 
-    // Fast 60-144fps smooth interpolation
     const render = () => {
-      currentX += (mouseX - currentX) * 0.45; // High responsiveness factor
+      currentX += (mouseX - currentX) * 0.45;
       currentY += (mouseY - currentY) * 0.45;
       cursorEl.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
       animationFrameId = requestAnimationFrame(render);
@@ -80,10 +82,10 @@ export function CustomCursor() {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[999] size-7 rounded-full border border-cyan-400/80 bg-cyan-500/10 opacity-0 shadow-[0_0_14px_rgba(6,182,212,0.35)] transition-all duration-150 ease-out [&.cursor-hover]:size-11 [&.cursor-hover]:border-cyan-300 [&.cursor-hover]:bg-cyan-400/20 [&.cursor-hover]:shadow-[0_0_24px_rgba(6,182,212,0.6)]"
+      className="pointer-events-none fixed top-0 left-0 z-[999] size-6 rounded-full border border-foreground/30 opacity-0 transition-[width,height,border-color,opacity] duration-150 ease-out [&.cursor-hover]:size-9 [&.cursor-hover]:border-primary-glow/75"
       style={{ willChange: "transform" }}
     >
-      <span className="absolute inset-0 m-auto size-1 rounded-full bg-cyan-300/90" />
+      <span className="absolute inset-0 m-auto size-1 rounded-full bg-foreground/75" />
     </div>
   );
 }

@@ -21,7 +21,7 @@ export function Footer() {
               aria-label={s.label}
               target={s.href.startsWith("http") ? "_blank" : undefined}
               rel="noopener noreferrer"
-              className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2/60 text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:text-foreground"
+              className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2/60 text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
             >
               <s.icon className="size-4" />
             </a>

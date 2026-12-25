@@ -60,9 +60,7 @@ export function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -99,9 +97,7 @@ export function Contact() {
         toast.success("Thank you! Your message has been sent successfully.");
       } else {
         const data = await response.json().catch(() => ({}));
-        const msg =
-          data.error ||
-          "There was an error submitting the form. Please try again.";
+        const msg = data.error || "There was an error submitting the form. Please try again.";
         setStatus("error");
         setErrorMessage(msg);
         toast.error(msg);
@@ -116,11 +112,6 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative py-14 sm:py-16">
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-[28rem] opacity-70"
-        style={{ background: "var(--gradient-hero)" }}
-      />
       {/* Container aligned to site-wide max-w-6xl px-5 */}
       <div className="mx-auto max-w-6xl px-5">
         <Reveal>
@@ -135,21 +126,22 @@ export function Contact() {
         <Reveal delay={60}>
           <div className="mt-10 w-full glass-panel rounded-3xl p-6 sm:p-10 shadow-[var(--shadow-elegant)] border border-border/80">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              
               {/* Left Side: Contact Information & Direct Links */}
               <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
                 <div>
                   <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary-glow uppercase tracking-wider">
-                    <span className="size-2 animate-pulse rounded-full bg-emerald-400" />
+                    <span className="size-2 rounded-full bg-emerald-400" />
                     Open to 2026 roles &amp; internships
                   </span>
 
                   <h2 className="mt-4 text-2xl font-bold sm:text-3xl lg:text-4xl text-foreground leading-tight">
-                    Let&apos;s <span className="text-gradient">connect</span> &amp; build something special
+                    Let&apos;s <span className="text-primary-glow">connect</span> &amp; build
+                    something special
                   </h2>
 
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    I seek to push the limits of creativity to build high-engaging, user-friendly interactive experiences &amp; AI solutions. Feel free to reach out anytime!
+                    I seek to push the limits of creativity to build high-engaging, user-friendly
+                    interactive experiences &amp; AI solutions. Feel free to reach out anytime!
                   </p>
                 </div>
 
@@ -158,18 +150,22 @@ export function Contact() {
                   {/* Email Card */}
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="glass-panel group flex items-center justify-between rounded-2xl p-3.5 sm:p-4 gap-3 transition-all hover:border-primary/60 hover:bg-surface-2/80 hover:shadow-[0_0_24px_rgba(99,102,241,0.2)]"
+                    className="glass-panel group flex items-center justify-between rounded-2xl p-3.5 sm:p-4 gap-3 transition-colors hover:border-primary/60 hover:bg-surface-2/80"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2/80 text-primary-glow shadow-sm transition-transform group-hover:scale-105">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2/80 text-primary-glow shadow-sm">
                         <Mail className="size-5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Email</p>
-                        <p className="truncate text-xs sm:text-sm font-bold text-foreground group-hover:text-primary-glow transition-colors">{PROFILE.email}</p>
+                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                          Email
+                        </p>
+                        <p className="truncate text-xs sm:text-sm font-bold text-foreground group-hover:text-primary-glow transition-colors">
+                          {PROFILE.email}
+                        </p>
                       </div>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary-glow transition-all group-hover:bg-primary group-hover:text-white">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary-glow transition-colors group-hover:bg-primary group-hover:text-white">
                       Send <ExternalLink className="size-3" />
                     </span>
                   </a>
@@ -177,18 +173,22 @@ export function Contact() {
                   {/* Phone Card */}
                   <a
                     href={`tel:${PROFILE.phone.replace(/\s/g, "")}`}
-                    className="glass-panel group flex items-center justify-between rounded-2xl p-3.5 sm:p-4 gap-3 transition-all hover:border-primary/60 hover:bg-surface-2/80 hover:shadow-[0_0_24px_rgba(99,102,241,0.2)]"
+                    className="glass-panel group flex items-center justify-between rounded-2xl p-3.5 sm:p-4 gap-3 transition-colors hover:border-primary/60 hover:bg-surface-2/80"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2/80 text-primary-glow shadow-sm transition-transform group-hover:scale-105">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2/80 text-primary-glow shadow-sm">
                         <Phone className="size-5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Phone</p>
-                        <p className="truncate text-xs sm:text-sm font-bold text-foreground group-hover:text-primary-glow transition-colors">{PROFILE.phone}</p>
+                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                          Phone
+                        </p>
+                        <p className="truncate text-xs sm:text-sm font-bold text-foreground group-hover:text-primary-glow transition-colors">
+                          {PROFILE.phone}
+                        </p>
                       </div>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-surface-2/60 px-2.5 py-1 text-[11px] font-bold text-muted-foreground transition-all group-hover:text-foreground">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-surface-2/60 px-2.5 py-1 text-[11px] font-bold text-muted-foreground transition-colors group-hover:text-foreground">
                       Call
                     </span>
                   </a>
@@ -200,8 +200,12 @@ export function Contact() {
                         <MapPin className="size-5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Location</p>
-                        <p className="truncate text-xs sm:text-sm font-bold text-foreground">{PROFILE.location}</p>
+                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                          Location
+                        </p>
+                        <p className="truncate text-xs sm:text-sm font-bold text-foreground">
+                          {PROFILE.location}
+                        </p>
                       </div>
                     </div>
                     <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-surface-2/60 px-2.5 py-1 text-[11px] font-bold text-muted-foreground">
@@ -212,7 +216,9 @@ export function Contact() {
 
                 {/* Social Networks Bar */}
                 <div className="pt-4 border-t border-border/60">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-3">Connect Directly</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-3">
+                    Connect Directly
+                  </p>
                   <div className="flex items-center gap-3 flex-wrap">
                     {socials.map((s) => (
                       <a
@@ -222,9 +228,9 @@ export function Contact() {
                         rel={s.target === "_blank" ? "noopener noreferrer" : undefined}
                         aria-label={s.ariaLabel}
                         title={s.tooltip}
-                        className="group relative grid size-11 place-items-center rounded-2xl border border-border/80 bg-surface-2/70 text-foreground/80 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-primary-glow hover:bg-primary/20 hover:text-white hover:shadow-[0_0_20px_rgba(99,102,241,0.4)]"
+                        className="group relative grid size-11 place-items-center rounded-2xl border border-border/80 bg-surface-2/70 text-foreground/80 transition-colors duration-200 hover:border-primary-glow hover:bg-primary/20 hover:text-white"
                       >
-                        <s.icon className="size-5 transition-transform group-hover:scale-110" />
+                        <s.icon className="size-5" />
                       </a>
                     ))}
                   </div>
@@ -234,18 +240,23 @@ export function Contact() {
               {/* Right Side: Formspree Interactive Form */}
               <div className="lg:col-span-7 lg:border-l lg:border-border/60 lg:pl-10">
                 <div className="flex items-center gap-2 text-primary-glow mb-1">
-                  <Sparkles className="size-4 animate-pulse" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Send a Direct Email</span>
+                  <Sparkles className="size-4" />
+                  <span className="text-xs font-bold uppercase tracking-wider">
+                    Send a Direct Email
+                  </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-6">
-                  Get in <span className="text-gradient">Touch</span>
+                  Get in <span className="text-primary-glow">Touch</span>
                 </h3>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {/* Name */}
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-name" className="text-xs font-semibold text-foreground/80 uppercase tracking-wider">
+                      <label
+                        htmlFor="contact-name"
+                        className="text-xs font-semibold text-foreground/80 uppercase tracking-wider"
+                      >
                         Your Name <span className="text-destructive">*</span>
                       </label>
                       <input
@@ -262,7 +273,10 @@ export function Contact() {
 
                     {/* Email */}
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-email" className="text-xs font-semibold text-foreground/80 uppercase tracking-wider">
+                      <label
+                        htmlFor="contact-email"
+                        className="text-xs font-semibold text-foreground/80 uppercase tracking-wider"
+                      >
                         Your Email <span className="text-destructive">*</span>
                       </label>
                       <input
@@ -280,7 +294,10 @@ export function Contact() {
 
                   {/* Subject */}
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-subject" className="text-xs font-semibold text-foreground/80 uppercase tracking-wider">
+                    <label
+                      htmlFor="contact-subject"
+                      className="text-xs font-semibold text-foreground/80 uppercase tracking-wider"
+                    >
                       Subject
                     </label>
                     <input
@@ -296,7 +313,10 @@ export function Contact() {
 
                   {/* Message */}
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-message" className="text-xs font-semibold text-foreground/80 uppercase tracking-wider">
+                    <label
+                      htmlFor="contact-message"
+                      className="text-xs font-semibold text-foreground/80 uppercase tracking-wider"
+                    >
                       Message <span className="text-destructive">*</span>
                     </label>
                     <textarea
@@ -315,14 +335,18 @@ export function Contact() {
                   {status === "success" && (
                     <div className="flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-400 text-sm">
                       <CheckCircle2 className="size-5 shrink-0" />
-                      <span>Your message has been sent successfully! I will reply to you soon.</span>
+                      <span>
+                        Your message has been sent successfully! I will reply to you soon.
+                      </span>
                     </div>
                   )}
 
                   {status === "error" && (
                     <div className="flex items-center gap-3 rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-destructive text-sm">
                       <AlertCircle className="size-5 shrink-0" />
-                      <span>{errorMessage || "Failed to send message. Please try emailing directly."}</span>
+                      <span>
+                        {errorMessage || "Failed to send message. Please try emailing directly."}
+                      </span>
                     </div>
                   )}
 
@@ -332,8 +356,7 @@ export function Contact() {
                       id="contact-submit-btn"
                       type="submit"
                       disabled={status === "submitting"}
-                      style={{ background: "var(--gradient-primary)" }}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl px-8 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:shadow-[var(--shadow-glow)] active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
                     >
                       {status === "submitting" ? (
                         <>
@@ -350,7 +373,6 @@ export function Contact() {
                   </div>
                 </form>
               </div>
-
             </div>
           </div>
         </Reveal>
@@ -358,5 +380,3 @@ export function Contact() {
     </section>
   );
 }
-
-

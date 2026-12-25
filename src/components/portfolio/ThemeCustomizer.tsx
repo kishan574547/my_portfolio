@@ -69,6 +69,13 @@ export const THEMES: ThemeOption[] = [
 ];
 
 const DEFAULT_THEME_ID = "royal-purple";
+const DEFAULT_THEME: ThemeOption = THEMES[4] ?? {
+  id: "royal-purple",
+  name: "Royal Purple",
+  primary: "oklch(0.55 0.23 274)",
+  primaryGlow: "oklch(0.72 0.17 268)",
+  previewHex: "#8B5CF6",
+};
 
 export function applyTheme(theme: ThemeOption) {
   if (typeof document === "undefined") return;
@@ -80,19 +87,9 @@ export function applyTheme(theme: ThemeOption) {
   root.style.setProperty("--ring", theme.primaryGlow);
   root.style.setProperty("--theme-hex", theme.previewHex);
 
-  // Recalculate dynamic theme gradients and glowing shadows
-  root.style.setProperty(
-    "--gradient-primary",
-    `linear-gradient(135deg, ${theme.primary}, ${theme.primaryGlow})`
-  );
-  root.style.setProperty(
-    "--gradient-hero",
-    `radial-gradient(circle at 50% 0%, color-mix(in oklab, ${theme.primary} 35%, transparent), transparent 65%)`
-  );
-  root.style.setProperty(
-    "--shadow-glow",
-    `0 0 60px -12px color-mix(in oklab, ${theme.primaryGlow} 60%, transparent)`
-  );
+  root.style.setProperty("--gradient-primary", theme.primary);
+  root.style.setProperty("--gradient-hero", "none");
+  root.style.setProperty("--shadow-glow", "none");
 
   // Dispatch custom window event so 3D scenes and dynamic components update immediately
   window.dispatchEvent(new CustomEvent("theme-changed", { detail: theme }));
@@ -132,7 +129,7 @@ export function ThemeCustomizer({ isOpen, onClose }: ThemeCustomizerProps) {
   };
 
   const handleReset = () => {
-    const defaultTheme = THEMES.find((t) => t.id === DEFAULT_THEME_ID) || THEMES[4];
+    const defaultTheme = THEMES.find((t) => t.id === DEFAULT_THEME_ID) ?? DEFAULT_THEME;
     setActiveThemeId(DEFAULT_THEME_ID);
     applyTheme(defaultTheme);
   };
@@ -154,7 +151,7 @@ export function ThemeCustomizer({ isOpen, onClose }: ThemeCustomizerProps) {
           <div className="flex items-center justify-between pb-5 border-b border-border/60">
             <div className="flex items-center gap-2.5">
               <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary-glow border border-primary/30">
-                <Settings className="size-5 animate-spin-slow" />
+                <Settings className="size-5" />
               </span>
               <div>
                 <h3 className="text-lg font-bold text-foreground">Theme Customizer</h3>
@@ -181,19 +178,16 @@ export function ThemeCustomizer({ isOpen, onClose }: ThemeCustomizerProps) {
                   <button
                     key={theme.id}
                     onClick={() => handleSelectTheme(theme)}
-                    className={`group relative flex flex-col overflow-hidden rounded-2xl border text-left transition-all p-3 cursor-pointer ${
+                    className={`group relative flex flex-col overflow-hidden rounded-2xl border text-left transition-colors p-3 cursor-pointer ${
                       isActive
-                        ? "border-primary bg-surface-2/90 shadow-[0_0_20px_rgba(99,102,241,0.3)] ring-2 ring-primary/40"
+                        ? "border-primary bg-surface-2/90 ring-1 ring-primary/40"
                         : "border-border/80 bg-surface-2/40 hover:border-primary/50 hover:bg-surface-2/70"
                     }`}
                   >
                     {/* Color Preview Bar */}
                     <div className="flex h-8 w-full rounded-xl overflow-hidden mb-2.5 border border-border/40">
                       <div className="w-2/3 bg-[#0c0e1e]" />
-                      <div
-                        className="w-1/3"
-                        style={{ backgroundColor: theme.previewHex }}
-                      />
+                      <div className="w-1/3" style={{ backgroundColor: theme.previewHex }} />
                     </div>
 
                     {/* Label & Active Dot */}
@@ -203,7 +197,7 @@ export function ThemeCustomizer({ isOpen, onClose }: ThemeCustomizerProps) {
                       </span>
                       {isActive && (
                         <span
-                          className="size-2 rounded-full shrink-0 animate-pulse"
+                          className="size-2 rounded-full shrink-0"
                           style={{ backgroundColor: theme.previewHex }}
                         />
                       )}
@@ -228,9 +222,9 @@ export function ThemeCustomizer({ isOpen, onClose }: ThemeCustomizerProps) {
                     onClick={() => handleSelectTheme(theme)}
                     aria-label={`Select ${theme.name}`}
                     title={theme.name}
-                    className={`relative size-8 rounded-full transition-transform hover:scale-110 flex items-center justify-center cursor-pointer shadow-md ${
+                    className={`relative size-8 rounded-full transition-colors flex items-center justify-center cursor-pointer ${
                       isActive
-                        ? "ring-2 ring-white ring-offset-2 ring-offset-background scale-110"
+                        ? "ring-2 ring-white ring-offset-2 ring-offset-background"
                         : "opacity-85 hover:opacity-100"
                     }`}
                     style={{ backgroundColor: theme.previewHex }}

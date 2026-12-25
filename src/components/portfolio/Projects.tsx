@@ -24,12 +24,14 @@ export function Projects() {
                       src={p.image}
                       alt={`${p.name} website preview`}
                       loading="lazy"
-                      className="size-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                      className="size-full object-cover object-top"
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="font-display text-lg font-semibold">{p.name}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{p.blurb}</p>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                      {p.blurb}
+                    </p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {p.tech.map((t) => (
                         <Chip key={t}>{t}</Chip>
@@ -41,8 +43,7 @@ export function Projects() {
                           href={p.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                          style={{ background: "var(--gradient-primary)" }}
+                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                         >
                           Live demo <ArrowUpRight className="size-4" />
                         </a>
@@ -69,13 +70,20 @@ export function Projects() {
           <div className="glass-panel mt-6 rounded-2xl p-7">
             <div className="flex items-center gap-2 text-primary-glow">
               <BarChart3 className="size-4" />
-              <h3 className="font-display text-lg font-semibold text-foreground">{DATA_PROJECTS.name}</h3>
+              <h3 className="font-display text-lg font-semibold text-foreground">
+                {DATA_PROJECTS.name}
+              </h3>
             </div>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {DATA_PROJECTS.items.map((item) => (
-                <div key={item.title} className="rounded-xl border border-border bg-surface-2/40 p-5">
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-border bg-surface-2/40 p-5"
+                >
                   <p className="text-sm font-semibold">{item.title}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {item.detail}
+                  </p>
                   <p className="mt-2 text-xs text-primary-glow">{item.year}</p>
                 </div>
               ))}

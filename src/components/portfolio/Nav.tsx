@@ -28,15 +28,14 @@ export function Nav() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled ? "border-b border-border bg-background/85 backdrop-blur-xl shadow-lg" : "border-b border-transparent"
+          scrolled
+            ? "border-b border-border bg-background/85 backdrop-blur-xl shadow-lg"
+            : "border-b border-transparent"
         }`}
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:py-5">
           <a href="#home" className="flex items-center gap-3 group">
-            <span
-              className="grid size-11 sm:size-12 place-items-center rounded-2xl text-base sm:text-lg font-black text-primary-foreground shadow-md transition-transform group-hover:scale-105"
-              style={{ background: "var(--gradient-primary)" }}
-            >
+            <span className="grid size-11 sm:size-12 place-items-center rounded-2xl bg-primary text-base sm:text-lg font-black text-primary-foreground shadow-sm transition-colors group-hover:bg-primary/90">
               NK
             </span>
             <span className="hidden font-display leading-tight sm:block">
@@ -54,7 +53,7 @@ export function Nav() {
               <a
                 key={l.href}
                 href={l.href}
-                className="rounded-2xl px-4 py-2.5 text-base font-semibold text-foreground/80 transition-all hover:bg-primary/10 hover:text-primary-glow hover:scale-105 active:scale-95"
+                className="rounded-2xl px-4 py-2.5 text-base font-semibold text-foreground/80 transition-colors hover:bg-primary/10 hover:text-primary-glow"
               >
                 {l.label}
               </a>
@@ -65,7 +64,7 @@ export function Nav() {
               type="button"
               onClick={() => setThemeOpen(true)}
               title="Theme Customizer"
-              className="inline-flex items-center gap-2 rounded-2xl border border-primary/40 bg-primary/10 px-4 py-2.5 text-base font-bold text-primary-glow transition-all hover:bg-primary hover:text-white hover:scale-105 active:scale-95 shadow-sm cursor-pointer ml-1"
+              className="inline-flex items-center gap-2 rounded-2xl border border-primary/40 bg-primary/10 px-4 py-2.5 text-base font-bold text-primary-glow transition-colors hover:bg-primary hover:text-white cursor-pointer ml-1"
             >
               <Palette className="size-5" />
               <span>Themes</span>
@@ -78,7 +77,7 @@ export function Nav() {
               type="button"
               onClick={() => setThemeOpen(true)}
               title="Theme Customizer"
-              className="inline-flex size-12 items-center justify-center rounded-2xl border border-primary/40 bg-primary/10 text-primary-glow backdrop-blur transition-all active:scale-95"
+              className="inline-flex size-12 items-center justify-center rounded-2xl border border-primary/40 bg-primary/10 text-primary-glow backdrop-blur transition-colors"
             >
               <Palette className="size-6" />
             </button>
@@ -87,7 +86,7 @@ export function Nav() {
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex size-12 items-center justify-center rounded-2xl border border-border bg-surface-2/80 text-foreground backdrop-blur transition-all active:scale-95"
+              className="inline-flex size-12 items-center justify-center rounded-2xl border border-border bg-surface-2/80 text-foreground backdrop-blur transition-colors"
             >
               {open ? <X className="size-6" /> : <Menu className="size-6" />}
             </button>
@@ -95,7 +94,7 @@ export function Nav() {
         </nav>
 
         {open ? (
-          <div className="border-t border-border/80 bg-background/95 px-6 py-5 backdrop-blur-2xl md:hidden shadow-2xl animate-in slide-in-from-top-2 duration-200">
+          <div className="border-t border-border/80 bg-background/95 px-6 py-5 backdrop-blur-2xl md:hidden shadow-2xl">
             <div className="flex flex-col space-y-2">
               {links.map((l) => (
                 <a
@@ -128,4 +127,3 @@ export function Nav() {
     </>
   );
 }
-
