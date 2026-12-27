@@ -22,7 +22,7 @@ export function Nav() {
   const { activeSectionIndex, isScrolled, scrollToSection } = useScrollState();
   const [open, setOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
-  const [colorMode, setColorMode] = useState<ColorMode>("dark");
+  const [colorMode, setColorMode] = useState<ColorMode>(() => getSavedColorMode());
 
   const scrolled = isScrolled;
 

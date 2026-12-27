@@ -108,6 +108,12 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var m=localStorage.getItem("portfolio_color_mode");var d=document.documentElement;if(m==="dark"){d.setAttribute("data-theme","dark");d.classList.add("dark");}else{d.setAttribute("data-theme","light");d.classList.remove("dark");}}catch(e){}})();',
+          }}
+        />
         <HeadContent />
       </head>
       <body>

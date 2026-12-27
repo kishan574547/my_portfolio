@@ -68,13 +68,13 @@ export const THEMES: ThemeOption[] = [
   },
 ];
 
-const DEFAULT_THEME_ID = "royal-purple";
-const DEFAULT_THEME: ThemeOption = THEMES[4] ?? {
-  id: "royal-purple",
-  name: "Royal Purple",
-  primary: "oklch(0.55 0.23 274)",
-  primaryGlow: "oklch(0.72 0.17 268)",
-  previewHex: "#8B5CF6",
+const DEFAULT_THEME_ID = "default-gold";
+const DEFAULT_THEME: ThemeOption = THEMES[0] ?? {
+  id: "default-gold",
+  name: "Default Gold",
+  primary: "oklch(0.75 0.18 85)",
+  primaryGlow: "oklch(0.85 0.16 80)",
+  previewHex: "#EAB308",
 };
 
 export function applyTheme(theme: ThemeOption) {
@@ -111,9 +111,9 @@ export function applyColorMode(mode: ColorMode) {
 }
 
 export function getSavedColorMode(): ColorMode {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   const saved = localStorage.getItem(MODE_STORAGE_KEY);
-  return saved === "light" ? "light" : "dark";
+  return saved === "dark" ? "dark" : "light";
 }
 
 export function initTheme() {
@@ -121,9 +121,7 @@ export function initTheme() {
   applyColorMode(getSavedColorMode());
   const savedId = localStorage.getItem("portfolio_theme");
   const found = THEMES.find((t) => t.id === savedId);
-  if (found) {
-    applyTheme(found);
-  }
+  applyTheme(found ?? DEFAULT_THEME);
 }
 
 interface ThemeCustomizerProps {
@@ -175,7 +173,7 @@ export function ThemeCustomizer({ isOpen, onClose }: ThemeCustomizerProps) {
     const defaultTheme = THEMES.find((t) => t.id === DEFAULT_THEME_ID) ?? DEFAULT_THEME;
     setActiveThemeId(DEFAULT_THEME_ID);
     applyTheme(defaultTheme);
-    handleModeToggle("dark");
+    handleModeToggle("light");
   };
 
   if (!isOpen) return null;
