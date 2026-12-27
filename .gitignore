@@ -51,5 +51,5 @@ Thumbs.db
 scratch/
 
 # Profile photo (keep local, don't commit)
-/KIshan pic.jpg
+/public/KIshan pic.jpg
 profile.*

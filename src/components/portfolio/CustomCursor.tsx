@@ -46,11 +46,11 @@ export function CustomCursor() {
 
       const isInteractive = Boolean(
         target &&
-          (target.closest("a") ||
-            target.closest("button") ||
-            target.closest("input") ||
-            target.closest("textarea") ||
-            target.closest("[role='button']")),
+        (target.closest("a") ||
+          target.closest("button") ||
+          target.closest("input") ||
+          target.closest("textarea") ||
+          target.closest("[role='button']")),
       );
       cursorEl.classList.toggle("cursor-hover", isInteractive);
       ringEl.classList.toggle("cursor-hover", isInteractive);

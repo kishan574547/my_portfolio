@@ -1,9 +1,6 @@
 export function AmbientBackdrop() {
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-    >
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {/* Aurora gradient blobs — tinted by the active theme color */}
       <div
         className="aurora-blob absolute -top-[22%] -left-[18%] size-[58vw] rounded-full blur-[110px]"
@@ -38,7 +35,8 @@ export function AmbientBackdrop() {
             "linear-gradient(to right, var(--foreground) 1px, transparent 1px), linear-gradient(to bottom, var(--foreground) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           maskImage: "radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 100%)",
         }}
       />
 

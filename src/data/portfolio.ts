@@ -30,11 +30,23 @@ export const ROLES = [
 ];
 
 export const TECH: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "Java", "C", "C++", "JavaScript", "TypeScript", "HTML", "CSS"] },
-  { group: "AI & Development", items: ["React", "FastAPI", "Flask", "Node.js", "Tailwind CSS", "Vite"] },
-  { group: "Data & ML", items: ["Pandas", "NumPy", "Matplotlib", "OpenCV", "Scikit-learn", "Tableau"] },
+  {
+    group: "Languages",
+    items: ["Python", "Java", "C", "C++", "JavaScript", "TypeScript", "HTML", "CSS"],
+  },
+  {
+    group: "AI & Development",
+    items: ["React", "FastAPI", "Flask", "Node.js", "Tailwind CSS", "Vite"],
+  },
+  {
+    group: "Data & ML",
+    items: ["Pandas", "NumPy", "Matplotlib", "OpenCV", "Scikit-learn", "Tableau"],
+  },
   { group: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"] },
-  { group: "Tools & Cloud", items: ["Git", "GitHub", "Docker", "Kubernetes", "AWS", "VS Code", "Linux"] },
+  {
+    group: "Tools & Cloud",
+    items: ["Git", "GitHub", "Docker", "Kubernetes", "AWS", "VS Code", "Linux"],
+  },
 ];
 
 export const FEATURED = {
@@ -70,15 +82,18 @@ export const FEATURED = {
   achievements: [
     {
       title: "Multi-agent architecture",
-      detail: "Designed an orchestration layer where an LLM router delegates to specialised agents backed by persistent memory.",
+      detail:
+        "Designed an orchestration layer where an LLM router delegates to specialised agents backed by persistent memory.",
     },
     {
       title: "9+ integrated tools",
-      detail: "ATS checker, PDF utilities, code sandbox, GPA calculator, Kaggle data and habit/goal engines in one product.",
+      detail:
+        "ATS checker, PDF utilities, code sandbox, GPA calculator, Kaggle data and habit/goal engines in one product.",
     },
     {
       title: "Shipped solo, end to end",
-      detail: "Database schema, FastAPI backend, migrations and the full React/TypeScript frontend built and deployed alone.",
+      detail:
+        "Database schema, FastAPI backend, migrations and the full React/TypeScript frontend built and deployed alone.",
     },
   ],
 };
@@ -98,7 +113,16 @@ export const PROJECTS: Project[] = [
     blurb:
       "Enterprise multi-tenant RAG platform with isolated vector retrieval, SentenceTransformer embeddings, Google Gemini intelligence, and grounded document citations.",
     image: "/ai-knowledge-agent.png",
-    tech: ["FastAPI", "React", "TypeScript", "PostgreSQL", "pgvector", "Gemini AI", "Supabase", "Tailwind CSS"],
+    tech: [
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "pgvector",
+      "Gemini AI",
+      "Supabase",
+      "Tailwind CSS",
+    ],
     live: "https://rag-ai-agents-platform.vercel.app",
     repo: "https://github.com/kishan574547/AI-Knowledge-Agent-Platform",
   },

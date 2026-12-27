@@ -30,7 +30,6 @@ A single-page, recruiter-ready portfolio with a WebGL hero and 3D motion through
 - GitHub and LeetCode appear as proper labeled icon buttons in the hero, the contact section, and the footer — GitHub → `https://github.com/kishan574547`, LeetCode → `https://leetcode.com/u/kishan574547/`, LinkedIn → `https://www.linkedin.com/in/nkishan574/`. All open in a new tab with `rel="noopener noreferrer"` and accessible labels.
 - No LeetCode stats, badges, or solved-count widgets anywhere — link only, until the profile has activity worth showing.
 
-
 ## Technical notes
 
 - Built on the existing TanStack Start + Tailwind v4 setup; `/` is rewritten as the portfolio (single page with in-page anchors, plus a `/certificates` lightbox route not needed — lightbox is a modal).

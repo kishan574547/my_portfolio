@@ -64,17 +64,20 @@ Ensure you have [Node.js](https://nodejs.org/) (v18+ recommended) and `npm` inst
 ### Installation & Run
 
 1. **Clone the repository**:
+
    ```bash
    git clone https://github.com/kishan574547/my_portfolio.git
    cd my_portfolio
    ```
 
 2. **Install dependencies**:
+
    ```bash
    npm install
    ```
 
 3. **Start the development server**:
+
    ```bash
    npm run dev
    ```
@@ -96,8 +99,8 @@ Ensure you have [Node.js](https://nodejs.org/) (v18+ recommended) and `npm` inst
 ## 👤 Author
 
 **Nellaballi Kishan Kumar**
+
 - **Location**: Chennai, India
 - **GitHub**: [@kishan574547](https://github.com/kishan574547)
 - **LinkedIn**: [nkishan574](https://www.linkedin.com/in/nkishan574/)
 - **LeetCode**: [kishan574547](https://leetcode.com/u/kishan574547/)
-

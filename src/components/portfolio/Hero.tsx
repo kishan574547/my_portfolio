@@ -50,7 +50,10 @@ export function Hero() {
 
       <div className="my-auto mx-auto w-full max-w-7xl px-4 sm:px-6 min-[900px]:pl-[152px]">
         <div className="mx-auto w-full max-w-6xl">
-          <div data-shown="true" className="relative mx-auto grid gap-8 lg:grid-cols-5 lg:items-center">
+          <div
+            data-shown="true"
+            className="relative mx-auto grid gap-8 lg:grid-cols-5 lg:items-center"
+          >
             {/* Left: Content */}
             <div className="lg:col-span-3 text-center lg:text-left">
               <span className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/90 px-5 py-2 text-xs font-bold text-foreground sm:text-sm backdrop-blur">
