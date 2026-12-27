@@ -149,8 +149,8 @@ export function Hero() {
                 )}
               </div>
               <div className="text-center lg:text-right">
-                <p className="text-sm font-semibold text-foreground">{PROFILE.name}</p>
-                <p className="text-xs text-muted-foreground">AI &amp; Full-Stack Developer</p>
+                <p className="text-base font-semibold text-foreground sm:text-lg">{PROFILE.name}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">AI &amp; Full-Stack Developer</p>
               </div>
             </div>
           </div>
