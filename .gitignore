@@ -49,3 +49,7 @@ Thumbs.db
 .user_uploaded/
 .system_generated/
 scratch/
+
+# Profile photo (keep local, don't commit)
+/KIshan pic.jpg
+profile.*

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Preloader } from "@/components/portfolio/Preloader";
+import { AmbientBackdrop } from "@/components/portfolio/AmbientBackdrop";
 import { CustomCursor } from "@/components/portfolio/CustomCursor";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
@@ -10,6 +11,9 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Certifications } from "@/components/portfolio/Certifications";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
+import { ScrollStateProvider } from "@/components/portfolio/ScrollContext";
+import { WorkflowStepper } from "@/components/portfolio/WorkflowStepper";
+import { SectionReveal } from "@/components/portfolio/ui-bits";
 
 const title = "Nellaballi Kishan Kumar — AI & Full-Stack Developer";
 const description =
@@ -46,21 +50,40 @@ function Portfolio() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background">
-      <CustomCursor />
-      <Preloader />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Nav />
-      <main>
-        <Hero />
-        <About />
-        <TechStack />
-        <FeaturedProject />
-        <Projects />
-        <Certifications />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <ScrollStateProvider>
+      <div className="relative min-h-screen overflow-x-clip bg-background">
+        <AmbientBackdrop />
+        <CustomCursor />
+        <Preloader />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <Nav />
+        <WorkflowStepper />
+        <main className="relative z-10 pl-6 min-[900px]:pl-28">
+          <Hero />
+          <SectionReveal>
+            <About />
+          </SectionReveal>
+          <SectionReveal>
+            <TechStack />
+          </SectionReveal>
+          <SectionReveal>
+            <FeaturedProject />
+          </SectionReveal>
+          <SectionReveal>
+            <Projects />
+          </SectionReveal>
+          <SectionReveal>
+            <Certifications />
+          </SectionReveal>
+          <SectionReveal>
+            <Contact />
+          </SectionReveal>
+        </main>
+        <Footer />
+      </div>
+    </ScrollStateProvider>
   );
 }

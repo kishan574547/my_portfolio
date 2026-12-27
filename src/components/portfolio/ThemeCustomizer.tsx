@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Settings, X, RotateCcw, Check } from "lucide-react";
+import { Settings, X, RotateCcw, Check, Sun, Moon } from "lucide-react";
 
 export interface ThemeOption {
   id: string;
@@ -97,8 +97,28 @@ export function applyTheme(theme: ThemeOption) {
   localStorage.setItem("portfolio_theme", theme.id);
 }
 
+const MODE_STORAGE_KEY = "portfolio_color_mode";
+
+export type ColorMode = "dark" | "light";
+
+export function applyColorMode(mode: ColorMode) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.setAttribute("data-theme", mode);
+  root.classList.toggle("dark", mode === "dark");
+  localStorage.setItem(MODE_STORAGE_KEY, mode);
+  window.dispatchEvent(new CustomEvent("color-mode-changed", { detail: { mode } }));
+}
+
+export function getSavedColorMode(): ColorMode {
+  if (typeof window === "undefined") return "dark";
+  const saved = localStorage.getItem(MODE_STORAGE_KEY);
+  return saved === "light" ? "light" : "dark";
+}
+
 export function initTheme() {
   if (typeof window === "undefined") return;
+  applyColorMode(getSavedColorMode());
   const savedId = localStorage.getItem("portfolio_theme");
   const found = THEMES.find((t) => t.id === savedId);
   if (found) {
@@ -116,22 +136,46 @@ export function ThemeCustomizer({ isOpen, onClose }: ThemeCustomizerProps) {
     if (typeof window === "undefined") return DEFAULT_THEME_ID;
     return localStorage.getItem("portfolio_theme") || DEFAULT_THEME_ID;
   });
+  const [colorMode, setColorMode] = useState<ColorMode>(() => getSavedColorMode());
 
   useEffect(() => {
     initTheme();
     const savedId = localStorage.getItem("portfolio_theme") || DEFAULT_THEME_ID;
     setActiveThemeId(savedId);
+    setColorMode(getSavedColorMode());
+
+    const onModeSync = (e: Event) => {
+      const ce = e as CustomEvent<{ mode?: ColorMode }>;
+      if (ce.detail?.mode) setColorMode(ce.detail.mode);
+    };
+    window.addEventListener("color-mode-changed", onModeSync);
+    return () => window.removeEventListener("color-mode-changed", onModeSync);
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
 
   const handleSelectTheme = (theme: ThemeOption) => {
     setActiveThemeId(theme.id);
     applyTheme(theme);
   };
 
+  const handleModeToggle = (mode: ColorMode) => {
+    setColorMode(mode);
+    applyColorMode(mode);
+  };
+
   const handleReset = () => {
     const defaultTheme = THEMES.find((t) => t.id === DEFAULT_THEME_ID) ?? DEFAULT_THEME;
     setActiveThemeId(DEFAULT_THEME_ID);
     applyTheme(defaultTheme);
+    handleModeToggle("dark");
   };
 
   if (!isOpen) return null;
@@ -145,7 +189,10 @@ export function ThemeCustomizer({ isOpen, onClose }: ThemeCustomizerProps) {
       />
 
       {/* Slide-out Drawer Panel */}
-      <div className="fixed right-0 top-0 bottom-0 z-[100] w-full max-w-xs sm:max-w-md bg-background/95 backdrop-blur-2xl border-l border-border/80 p-6 shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300">
+      <div
+        data-theme-drawer="true"
+        className="fixed right-0 top-0 bottom-0 z-[100] w-full max-w-xs sm:max-w-md bg-background/95 backdrop-blur-2xl border-l border-border/80 p-6 shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300"
+      >
         <div>
           {/* Header */}
           <div className="flex items-center justify-between pb-5 border-b border-border/60">
@@ -159,11 +206,46 @@ export function ThemeCustomizer({ isOpen, onClose }: ThemeCustomizerProps) {
               </div>
             </div>
             <button
+              type="button"
+              aria-label="Close theme customizer"
               onClick={onClose}
               className="grid size-9 place-items-center rounded-xl border border-border bg-surface-2/60 text-muted-foreground hover:text-foreground hover:bg-surface-2 transition-colors cursor-pointer"
             >
               <X className="size-5" />
             </button>
+          </div>
+
+          {/* Color Appearance Mode */}
+          <div className="mt-6">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+              Appearance
+            </h4>
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => handleModeToggle("dark")}
+                className={`flex items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-xs font-bold transition-colors cursor-pointer ${
+                  colorMode === "dark"
+                    ? "border-primary bg-primary/15 text-foreground"
+                    : "border-border/80 bg-surface-2/40 text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Moon className="size-4" />
+                Dark
+              </button>
+              <button
+                type="button"
+                onClick={() => handleModeToggle("light")}
+                className={`flex items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-xs font-bold transition-colors cursor-pointer ${
+                  colorMode === "light"
+                    ? "border-primary bg-primary/15 text-foreground"
+                    : "border-border/80 bg-surface-2/40 text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Sun className="size-4" />
+                Light
+              </button>
+            </div>
           </div>
 
           {/* Color Themes Grid */}

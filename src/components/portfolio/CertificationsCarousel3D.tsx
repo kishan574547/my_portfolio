@@ -8,6 +8,7 @@ interface CertificationsCarousel3DProps {
   onActiveIndexChange: (index: number) => void;
   onSelectCertificate: (cert: Certificate, index: number) => void;
   isModalOpen: boolean;
+  isSlideActive: boolean;
   onWebGLUnavailable: () => void;
   registerControls: (controls: { stepBy: (delta: number) => void }) => void;
 }
@@ -145,6 +146,7 @@ export default function CertificationsCarousel3D({
   onActiveIndexChange,
   onSelectCertificate,
   isModalOpen,
+  isSlideActive,
   onWebGLUnavailable,
   registerControls,
 }: CertificationsCarousel3DProps) {
@@ -159,18 +161,23 @@ export default function CertificationsCarousel3D({
   const onSelectCertificateRef = useRef(onSelectCertificate);
   const onWebGLUnavailableRef = useRef(onWebGLUnavailable);
   const isModalOpenRef = useRef(isModalOpen);
+  const isSlideActiveRef = useRef(isSlideActive);
   const activeIndexRef = useRef(activeIndex);
 
   onActiveIndexChangeRef.current = onActiveIndexChange;
   onSelectCertificateRef.current = onSelectCertificate;
   onWebGLUnavailableRef.current = onWebGLUnavailable;
   isModalOpenRef.current = isModalOpen;
+  isSlideActiveRef.current = isSlideActive;
   activeIndexRef.current = activeIndex;
 
   const stepByRef = useRef<(delta: number) => void>(() => {});
   const resumeLoopRef = useRef<() => void>(() => {});
   const resetModalResumeRef = useRef<() => void>(() => {});
+  const loadImagesRef = useRef<() => void>(() => {});
   const finePointerRef = useRef(false);
+  // Certifications section is always black — keep the dark 3D palette in both color modes
+  const isLightRef = useRef(false);
 
   useEffect(() => {
     registerControls({
@@ -179,11 +186,12 @@ export default function CertificationsCarousel3D({
   }, [registerControls]);
 
   useEffect(() => {
-    if (!isModalOpen) {
+    if (!isModalOpen && isSlideActive) {
       resetModalResumeRef.current();
+      loadImagesRef.current();
       resumeLoopRef.current();
     }
-  }, [isModalOpen]);
+  }, [isModalOpen, isSlideActive]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -514,7 +522,7 @@ export default function CertificationsCarousel3D({
       const halfTanV = Math.tan(((baseFov * Math.PI) / 180) * 0.5);
 
       const isMobile = viewportWidth < 768;
-      const leftPadPx = isMobile ? 14 : 36;
+      const leftPadPx = viewportWidth >= 900 ? 176 : isMobile ? 16 : 36;
       const rightPadPx = isMobile ? 14 : 36;
       const topPadPx = isMobile ? 104 : 108;
       const bottomPadPx = isMobile ? 216 : 156;
@@ -625,6 +633,8 @@ export default function CertificationsCarousel3D({
 
       pump();
     };
+
+    loadImagesRef.current = loadQueueImages;
 
     const shouldAnimate = (): boolean => {
       if (disposed || !isInView || !isRenderVisible) return false;
@@ -890,6 +900,8 @@ export default function CertificationsCarousel3D({
           const dimmedShade = baseShade * (1 - panel.dimAmount * 0.42);
           const shade = Math.min(1, isFocusedPanel ? Math.max(dimmedShade, 0.98) : dimmedShade);
           panel.mesh.material.color.setRGB(shade, shade, shade);
+        } else {
+          panel.mesh.material.color.setHex(isLightRef.current ? 0xdde3f0 : 0x101c3d);
         }
 
         const isCenter = i === centeredIdx;
@@ -898,7 +910,17 @@ export default function CertificationsCarousel3D({
           rearVisibility;
         panel.border.material.opacity = borderOpacity;
         panel.border.material.color.setHex(
-          isFocusedPanel ? 0xe2e8f0 : isCenter ? 0x94a3b8 : 0x475569,
+          isFocusedPanel
+            ? isLightRef.current
+              ? 0x1e293b
+              : 0xe2e8f0
+            : isCenter
+              ? isLightRef.current
+                ? 0x64748b
+                : 0x94a3b8
+              : isLightRef.current
+                ? 0x94a3b8
+                : 0x475569,
         );
       }
 
@@ -956,7 +978,7 @@ export default function CertificationsCarousel3D({
       if (isModalOpenRef.current) return;
 
       const targetEl = e.target as HTMLElement | null;
-      if (targetEl?.closest("[data-cert-ui]")) return;
+      if (targetEl?.closest("[data-cert-ui], [data-workflow-stepper]")) return;
 
       pointerDown = true;
       activePointerId = e.pointerId;
@@ -977,7 +999,9 @@ export default function CertificationsCarousel3D({
         allowCursorControl = true;
 
         const targetEl = e.target as HTMLElement | null;
-        isPointerOnOverlayUI = Boolean(targetEl?.closest("[data-cert-ui]"));
+        isPointerOnOverlayUI = Boolean(
+          targetEl?.closest("[data-cert-ui], [data-workflow-stepper]"),
+        );
 
         const rect = container.getBoundingClientRect();
         const insideBounds =
@@ -1197,7 +1221,7 @@ export default function CertificationsCarousel3D({
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
 
-    // Keyboard navigation when Certifications section is in view or focused
+    // Keyboard navigation when Certifications section is primarily in view
     const onKeyDown = (e: KeyboardEvent) => {
       if (isModalOpenRef.current || !isInView) return;
       const target = e.target as HTMLElement | null;
@@ -1306,7 +1330,7 @@ export default function CertificationsCarousel3D({
         <div
           ref={cursorRef}
           aria-hidden="true"
-          className={`pointer-events-none fixed top-0 left-0 z-[1000] grid size-14 place-items-center rounded-full border border-white/55 bg-[#08122b]/90 text-[10px] font-semibold tracking-[0.16em] text-white uppercase shadow-lg backdrop-blur-md transition-[opacity,transform] duration-150 ease-out ${
+          className={`pointer-events-none fixed top-0 left-0 z-[1000] grid size-14 place-items-center rounded-full border border-white/25 bg-[#08122b]/90 text-[10px] font-semibold tracking-[0.16em] text-white uppercase shadow-lg backdrop-blur-md transition-[opacity,transform] duration-150 ease-out ${
             showOpenCursor ? "opacity-100" : "opacity-0"
           }`}
           style={{ willChange: "transform" }}

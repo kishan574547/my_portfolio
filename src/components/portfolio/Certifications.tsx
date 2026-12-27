@@ -2,6 +2,7 @@ import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { CERTIFICATES, type Certificate } from "@/data/portfolio";
+import { useScrollState } from "./ScrollContext";
 
 const CertificationsCarousel3D = lazy(() => import("./CertificationsCarousel3D"));
 
@@ -43,9 +44,9 @@ function VerticalHairlines() {
         {Array.from({ length: 10 }).map((_, idx) => (
           <div
             key={idx}
-            className={`h-full border-l border-sky-200/[0.06] ${
+            className={`h-full border-l border-[color-mix(in_oklab,var(--cert-accent)_8%,transparent)] ${
               idx >= 4 && idx < 6 ? "hidden sm:block" : idx >= 6 ? "hidden lg:block" : ""
-            } ${idx === 9 ? "border-r border-r-sky-200/[0.06]" : ""}`}
+            } ${idx === 9 ? "border-r border-r-[color-mix(in_oklab,var(--cert-accent)_8%,transparent)]" : ""}`}
           />
         ))}
       </div>
@@ -59,58 +60,62 @@ function FallbackCertificatesGrid({
   onSelect: (cert: Certificate, index: number) => void;
 }) {
   return (
-    <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-28 pb-16 sm:pt-32">
-      <div className="mb-10 max-w-2xl">
-        <p className="text-xs font-semibold tracking-[0.22em] text-sky-300/80 uppercase">
-          Credentials · {CERTIFICATES.length} Certificates
-        </p>
-        <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Certifications &amp; awards
-        </h2>
-        <p className="mt-2 text-sm text-slate-300/80">
-          Select any certificate to inspect the full credential.
-        </p>
-      </div>
+    <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 min-[900px]:pl-[152px] sm:pt-32">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="mb-10 max-w-2xl">
+          <p className="text-xs font-semibold tracking-[0.22em] text-[var(--cert-accent)] uppercase">
+            Credentials · {CERTIFICATES.length} Certificates
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--cert-fg)] sm:text-4xl">
+            Certifications &amp; awards
+          </h2>
+          <p className="mt-2 text-sm text-[var(--cert-muted)]">
+            Select any certificate to inspect the full credential.
+          </p>
+        </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {CERTIFICATES.map((cert, index) => (
-          <button
-            key={cert.title}
-            type="button"
-            onClick={() => onSelect(cert, index)}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-sky-200/15 bg-[#0a132b]/85 text-left transition-colors hover:border-sky-300/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60"
-          >
-            <div className="relative aspect-[16/11] w-full shrink-0 overflow-hidden bg-[#060d20]">
-              <img
-                src={cert.image}
-                alt={`${cert.title} certificate from ${cert.issuer}`}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-contain p-3"
-              />
-            </div>
-            <div className="flex flex-1 flex-col justify-between p-4">
-              <div>
-                <p className="text-[11px] font-medium tracking-[0.16em] text-sky-300/75 uppercase tabular-nums">
-                  {index + 1} / {CERTIFICATES.length}
-                </p>
-                <h3 className="mt-1.5 line-clamp-2 font-display text-base font-semibold text-white">
-                  {cert.title}
-                </h3>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {CERTIFICATES.map((cert, index) => (
+            <button
+              key={cert.title}
+              type="button"
+              onClick={() => onSelect(cert, index)}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[color-mix(in_oklab,var(--cert-accent)_25%,transparent)] bg-[color-mix(in_oklab,var(--cert-card)_85%,transparent)] text-left transition-colors hover:border-[color-mix(in_oklab,var(--cert-accent)_50%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cert-accent)]/60"
+            >
+              <div className="relative aspect-[16/11] w-full shrink-0 overflow-hidden bg-[#060d20]">
+                <img
+                  src={cert.image}
+                  alt={`${cert.title} certificate from ${cert.issuer}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-contain p-3"
+                />
               </div>
-              <div className="mt-3 flex items-center justify-between gap-3 text-xs text-slate-300/80">
-                <span className="truncate">{cert.issuer}</span>
-                <span className="shrink-0 text-slate-400">{cert.date}</span>
+              <div className="flex flex-1 flex-col justify-between p-4">
+                <div>
+                  <p className="text-[11px] font-medium tracking-[0.16em] text-[var(--cert-accent)] uppercase tabular-nums">
+                    {index + 1} / {CERTIFICATES.length}
+                  </p>
+                  <h3 className="mt-1.5 line-clamp-2 font-display text-base font-semibold text-[var(--cert-fg)]">
+                    {cert.title}
+                  </h3>
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-3 text-xs text-[var(--cert-muted)]">
+                  <span className="truncate">{cert.issuer}</span>
+                  <span className="shrink-0 text-[var(--cert-muted)]">{cert.date}</span>
+                </div>
               </div>
-            </div>
-          </button>
-        ))}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
 
 export function Certifications() {
+  const { activeSectionIndex } = useScrollState();
+  const isSectionActive = activeSectionIndex === 5;
   const [activeIndex, setActiveIndex] = useState(0);
   const [displayIndex, setDisplayIndex] = useState(0);
   const [isTextFading, setIsTextFading] = useState(false);
@@ -257,7 +262,7 @@ export function Certifications() {
     <section
       id="certifications"
       aria-label="Certifications"
-      className={`relative w-full overflow-hidden bg-[#050a1a] text-white ${
+      className={`relative -ml-6 mt-16 w-[calc(100%+1.5rem)] min-[900px]:-ml-28 min-[900px]:mt-20 min-[900px]:w-[calc(100%+7rem)] overflow-hidden bg-[var(--cert-bg)] text-[var(--cert-fg)] ${
         showFallbackGrid ? "min-h-screen" : "h-[100svh] min-h-[640px]"
       }`}
     >
@@ -268,14 +273,14 @@ export function Certifications() {
       ) : (
         <>
           {/* Section header below navbar */}
-          <div className="pointer-events-none absolute inset-x-0 top-20 z-20 flex items-center justify-between px-5 sm:top-24 sm:px-10">
+          <div className="pointer-events-none absolute inset-x-0 top-20 z-20 mx-auto flex max-w-7xl items-center justify-between px-4 sm:top-24 sm:px-6 min-[900px]:pl-[152px]">
             <div className="flex items-center gap-3">
-              <span className="h-px w-6 bg-sky-300/45" />
-              <span className="text-[11px] font-semibold tracking-[0.22em] text-sky-200/75 uppercase sm:text-xs">
+              <span className="h-px w-6 bg-[var(--cert-accent)]/60" />
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-[var(--cert-accent)] uppercase sm:text-xs">
                 Certifications
               </span>
             </div>
-            <span className="hidden text-[11px] font-medium tracking-[0.18em] text-slate-300/55 uppercase sm:inline">
+            <span className="hidden text-[11px] font-medium tracking-[0.18em] text-[var(--cert-muted)] uppercase sm:inline">
               {CERTIFICATES.length} Credentials
             </span>
           </div>
@@ -291,6 +296,7 @@ export function Certifications() {
                     onActiveIndexChange={setActiveIndex}
                     onSelectCertificate={openCertificate}
                     isModalOpen={isModalOpen}
+                    isSlideActive={isSectionActive}
                     onWebGLUnavailable={() => setWebglFailed(true)}
                     registerControls={registerControls}
                   />
@@ -302,12 +308,12 @@ export function Certifications() {
           {/* Bottom legibility scrim */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-15 h-60 bg-gradient-to-t from-[#050a1a] via-[#050a1a]/92 to-transparent sm:h-64"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-15 h-60 bg-gradient-to-t from-[var(--cert-bg)] via-[color-mix(in_oklab,var(--cert-bg)_92%,transparent)] to-transparent sm:h-64"
           />
 
           {/* Bottom-left active certificate details */}
           {activeCert ? (
-            <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 px-5 sm:bottom-10 sm:px-10">
+            <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 mx-auto max-w-7xl px-4 sm:bottom-10 sm:px-6 min-[900px]:pl-[152px]">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div
                   data-cert-ui="true"
@@ -315,28 +321,28 @@ export function Certifications() {
                     isTextFading ? "opacity-0" : "opacity-100"
                   }`}
                 >
-                  <p className="text-xs font-semibold tracking-[0.22em] text-sky-300/85 uppercase tabular-nums sm:text-sm">
+                  <p className="text-xs font-semibold tracking-[0.22em] text-[var(--cert-accent)] uppercase tabular-nums sm:text-sm">
                     {displayIndex + 1} / {CERTIFICATES.length}
                   </p>
-                  <h2 className="mt-2 font-display text-lg leading-snug font-bold tracking-tight text-white text-balance sm:text-2xl md:text-3xl">
+                  <h2 className="mt-2 font-display text-lg leading-snug font-bold tracking-tight text-[var(--cert-fg)] text-balance sm:text-2xl md:text-3xl">
                     {activeCert.title}
                   </h2>
-                  <p className="mt-1.5 text-xs font-medium text-slate-300/85 sm:text-sm">
+                  <p className="mt-1.5 text-xs font-medium text-[var(--cert-muted)] sm:text-sm">
                     <span>{activeCert.issuer}</span>
-                    <span aria-hidden="true" className="mx-2 text-slate-500">
+                    <span aria-hidden="true" className="mx-2 text-[var(--cert-muted)]">
                       ·
                     </span>
-                    <span className="text-slate-400">{activeCert.date}</span>
+                    <span className="text-[var(--cert-muted)]">{activeCert.date}</span>
                   </p>
 
                   <div className="mt-4 flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={() => openCertificate(activeCert, displayIndex)}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-sky-200/30 bg-[#0d193a]/90 px-5 py-2.5 text-xs font-semibold tracking-[0.06em] text-white backdrop-blur-md transition-colors hover:border-sky-200/65 hover:bg-[#142552] sm:text-sm"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[color-mix(in_oklab,var(--cert-accent)_35%,transparent)] bg-[color-mix(in_oklab,var(--cert-card)_90%,transparent)] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] text-[var(--cert-fg)] backdrop-blur-md transition-colors hover:border-[color-mix(in_oklab,var(--cert-accent)_70%,transparent)] hover:bg-[var(--cert-card)] sm:text-sm"
                     >
                       <span>View certificate</span>
-                      <ArrowUpRight className="size-4 text-sky-300" />
+                      <ArrowUpRight className="size-4 text-[var(--cert-accent)]" />
                     </button>
 
                     <div className="flex items-center gap-2 sm:hidden">
@@ -344,7 +350,7 @@ export function Certifications() {
                         type="button"
                         aria-label="Previous certificate"
                         onClick={() => carouselControlsRef.current.stepBy(-1)}
-                        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-sky-200/20 bg-[#0a1430]/85 text-slate-200 backdrop-blur transition-colors hover:border-sky-200/50 hover:text-white"
+                        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[color-mix(in_oklab,var(--cert-accent)_25%,transparent)] bg-[color-mix(in_oklab,var(--cert-card)_85%,transparent)] text-[var(--cert-muted)] backdrop-blur transition-colors hover:border-[color-mix(in_oklab,var(--cert-accent)_55%,transparent)] hover:text-[var(--cert-fg)]"
                       >
                         <ChevronLeft className="size-5" />
                       </button>
@@ -352,7 +358,7 @@ export function Certifications() {
                         type="button"
                         aria-label="Next certificate"
                         onClick={() => carouselControlsRef.current.stepBy(1)}
-                        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-sky-200/20 bg-[#0a1430]/85 text-slate-200 backdrop-blur transition-colors hover:border-sky-200/50 hover:text-white"
+                        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[color-mix(in_oklab,var(--cert-accent)_25%,transparent)] bg-[color-mix(in_oklab,var(--cert-card)_85%,transparent)] text-[var(--cert-muted)] backdrop-blur transition-colors hover:border-[color-mix(in_oklab,var(--cert-accent)_55%,transparent)] hover:text-[var(--cert-fg)]"
                       >
                         <ChevronRight className="size-5" />
                       </button>
@@ -365,14 +371,14 @@ export function Certifications() {
                   data-cert-ui="true"
                   className="pointer-events-auto hidden items-center gap-3 sm:flex"
                 >
-                  <span className="mr-1 text-[11px] font-medium tracking-[0.16em] text-slate-400/75 uppercase">
+                  <span className="mr-1 text-[11px] font-medium tracking-[0.16em] text-[var(--cert-muted)] uppercase">
                     Edges steer · Hover · ← →
                   </span>
                   <button
                     type="button"
                     aria-label="Previous certificate"
                     onClick={() => carouselControlsRef.current.stepBy(-1)}
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-sky-200/20 bg-[#0a1430]/85 text-slate-200 backdrop-blur transition-colors hover:border-sky-200/55 hover:bg-[#13234f] hover:text-white"
+                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[color-mix(in_oklab,var(--cert-accent)_25%,transparent)] bg-[color-mix(in_oklab,var(--cert-card)_85%,transparent)] text-[var(--cert-muted)] backdrop-blur transition-colors hover:border-[color-mix(in_oklab,var(--cert-accent)_60%,transparent)] hover:bg-[var(--cert-card)] hover:text-[var(--cert-fg)]"
                   >
                     <ChevronLeft className="size-5" />
                   </button>
@@ -380,7 +386,7 @@ export function Certifications() {
                     type="button"
                     aria-label="Next certificate"
                     onClick={() => carouselControlsRef.current.stepBy(1)}
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-sky-200/20 bg-[#0a1430]/85 text-slate-200 backdrop-blur transition-colors hover:border-sky-200/55 hover:bg-[#13234f] hover:text-white"
+                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[color-mix(in_oklab,var(--cert-accent)_25%,transparent)] bg-[color-mix(in_oklab,var(--cert-card)_85%,transparent)] text-[var(--cert-muted)] backdrop-blur transition-colors hover:border-[color-mix(in_oklab,var(--cert-accent)_60%,transparent)] hover:bg-[var(--cert-card)] hover:text-[var(--cert-fg)]"
                   >
                     <ChevronRight className="size-5" />
                   </button>
@@ -395,6 +401,7 @@ export function Certifications() {
       {transitionCert ? (
         <div
           aria-hidden="true"
+          data-cert-transition="true"
           className="fixed inset-0 z-[80] flex flex-col justify-between overflow-hidden bg-[#040917] px-3 py-8 select-none sm:px-8 sm:py-10"
         >
           <style>{`

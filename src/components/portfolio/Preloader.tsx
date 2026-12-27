@@ -6,20 +6,28 @@ export function Preloader() {
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setVisible(false);
+      return;
+    }
+
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           return 100;
         }
-        const next = prev + 14;
+        const next = prev + 16;
         return next > 100 ? 100 : next;
       });
-    }, 30);
+    }, 28);
 
     const maxTimeout = setTimeout(() => {
       setProgress(100);
-    }, 450);
+    }, 420);
 
     return () => {
       clearInterval(interval);
@@ -32,11 +40,11 @@ export function Preloader() {
 
     const timeout1 = setTimeout(() => {
       setFading(true);
-    }, 100);
+    }, 90);
 
     const timeout2 = setTimeout(() => {
       setVisible(false);
-    }, 420);
+    }, 360);
 
     return () => {
       clearTimeout(timeout1);
@@ -47,7 +55,7 @@ export function Preloader() {
   const handleSkip = () => {
     setProgress(100);
     setFading(true);
-    setTimeout(() => setVisible(false), 200);
+    setTimeout(() => setVisible(false), 180);
   };
 
   if (!visible) return null;
@@ -56,7 +64,7 @@ export function Preloader() {
     <div
       aria-hidden="true"
       onClick={handleSkip}
-      className={`fixed inset-0 z-[100] flex cursor-pointer select-none flex-col items-center justify-center bg-background px-5 transition-opacity duration-300 ease-out ${
+      className={`fixed inset-0 z-[110] flex cursor-pointer select-none flex-col items-center justify-center bg-background px-5 transition-opacity duration-300 ease-out motion-reduce:hidden ${
         fading ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
