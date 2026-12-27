@@ -140,7 +140,7 @@ export function Hero() {
                   </div>
                 ) : (
                   <img
-                    src="/KIshan pic.jpg"
+                    src={import.meta.env.VITE_PROFILE_PHOTO_URL || "/KIshan pic.jpg"}
                     alt={PROFILE.name}
                     loading="eager"
                     onError={() => setPhotoFailed(true)}
