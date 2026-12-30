@@ -83,6 +83,8 @@ export function applyTheme(theme: ThemeOption) {
 
   root.style.setProperty("--primary", theme.primary);
   root.style.setProperty("--primary-glow", theme.primaryGlow);
+  root.style.setProperty("--color-primary", theme.primary);
+  root.style.setProperty("--color-primary-glow", theme.primaryGlow);
   root.style.setProperty("--sidebar-primary", theme.primary);
   root.style.setProperty("--ring", theme.primaryGlow);
   root.style.setProperty("--theme-hex", theme.previewHex);

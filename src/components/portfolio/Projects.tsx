@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
-import { ArrowLeft, ArrowUpRight, BarChart3, Github } from "lucide-react";
+import { createPortal } from "react-dom";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BarChart3,
+  ChevronLeft,
+  ChevronRight,
+  Github,
+  X,
+} from "lucide-react";
 import { DATA_PROJECTS, PROJECTS, type Project } from "@/data/portfolio";
 
 function CaseStudyModal({
@@ -7,158 +16,171 @@ function CaseStudyModal({
   index,
   total,
   onClose,
+  onNavigate,
   closeButtonRef,
 }: {
   project: Project;
   index: number;
   total: number;
   onClose: () => void;
+  onNavigate: (delta: number) => void;
   closeButtonRef: React.RefObject<HTMLButtonElement | null>;
 }) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  const actions = (
+    <>
+      {project.live ? (
+        <a
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-magnetic btn-shine btn-arrow-slide inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#e24433] px-5 py-2.5 text-xs font-bold tracking-[0.16em] text-[#f5efe2] uppercase transition-colors hover:bg-[#c83525] sm:flex-none"
+        >
+          <span className="whitespace-nowrap">
+            <span className="hidden sm:inline">Open </span>Live project
+          </span>
+          <ArrowUpRight className="btn-arrow-icon size-4" />
+        </a>
+      ) : null}
+      {project.repo ? (
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#f5efe2]/30 px-5 py-2.5 text-xs font-bold tracking-[0.16em] text-[#f5efe2] uppercase transition-colors hover:border-[#f5efe2] hover:bg-[#f5efe2]/10 sm:flex-none"
+        >
+          <Github className="size-4" />
+          <span>Repository</span>
+        </a>
+      ) : null}
+    </>
+  );
+
+  const navBtn =
+    "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#f5efe2]/20 bg-[#0c152d] text-[#f5efe2] transition-colors hover:border-[#e24433] hover:bg-[#e24433] disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e24433]";
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`${project.name} case study`}
       onClick={onClose}
-      className="fixed inset-0 z-[95] overflow-y-auto bg-[#060b18]/95 backdrop-blur-md"
+      className="fixed inset-0 z-[120] flex items-stretch justify-center bg-[#030712]/85 backdrop-blur-md sm:items-center sm:p-6"
     >
-      <div onClick={(e) => e.stopPropagation()} className="mx-auto min-h-full max-w-5xl shadow-2xl">
-        {/* Dark Navy Header (sticky so Close/Back stays reachable while scrolling) */}
-        <header className="sticky top-0 z-20 bg-[#060b18] px-6 pt-8 pb-10 text-[#f5efe2] sm:px-12 sm:pt-12 sm:pb-14">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="h-[2px] w-8 bg-[#e24433]" />
-              <span className="text-xs font-semibold tracking-[0.22em] text-[#e24433] uppercase">
-                Case Study · {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-              </span>
-            </div>
+      <div
+        onClick={(e) => e.stopPropagation()}
+        data-case-study-panel="true"
+        className="relative flex h-[100dvh] w-full max-w-6xl flex-col overflow-hidden bg-[#060b18] text-[#f5efe2] shadow-2xl animate-in fade-in zoom-in-95 duration-300 motion-reduce:animate-none sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:rounded-2xl sm:border sm:border-white/10 lg:h-[min(760px,calc(100dvh-3rem))]"
+      >
+        {/* Top bar: Back · prev / counter / next · Close — always visible */}
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-3 py-3 sm:px-6">
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Back to projects"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#f5efe2]/25 bg-[#0c152d] px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#f5efe2] uppercase transition-colors hover:border-[#e24433] hover:bg-[#e24433] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e24433] sm:px-4"
+          >
+            <ArrowLeft className="size-4" />
+            <span>Back</span>
+            <span className="hidden sm:inline">to projects</span>
+          </button>
 
+          <div className="flex items-center gap-2">
             <button
-              ref={closeButtonRef}
               type="button"
-              onClick={onClose}
-              aria-label="Back to projects"
-              className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#f5efe2]/25 bg-[#0c152d] px-4 py-2 text-xs font-semibold tracking-[0.16em] text-[#f5efe2] uppercase transition-colors hover:border-[#e24433] hover:bg-[#e24433] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e24433]"
+              onClick={() => onNavigate(-1)}
+              disabled={index === 0}
+              aria-label="Previous project"
+              className={navBtn}
             >
-              <ArrowLeft className="size-4" />
-              <span>Back</span>
+              <ChevronLeft className="size-4" />
+            </button>
+            <span className="min-w-[56px] text-center text-xs font-semibold tracking-[0.18em] text-[#e24433] tabular-nums">
+              {pad(index + 1)} / {pad(total)}
+            </span>
+            <button
+              type="button"
+              onClick={() => onNavigate(1)}
+              disabled={index === total - 1}
+              aria-label="Next project"
+              className={navBtn}
+            >
+              <ChevronRight className="size-4" />
             </button>
           </div>
 
-          <h2
-            className="mt-6 text-4xl leading-[0.98] tracking-wide text-[#f5efe2] uppercase sm:text-6xl"
-            style={{ fontFamily: "var(--font-condensed)" }}
+          <button type="button" onClick={onClose} aria-label="Close case study" className={navBtn}>
+            <X className="size-4" />
+          </button>
+        </div>
+
+        {/* Body: stacked & scrollable on phones/tablets, split one-screen layout on laptops */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:overflow-hidden">
+          <div
+            key={project.name}
+            className="grid lg:h-full lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
           >
-            {project.name}
-          </h2>
-
-          <p
-            className="mt-4 max-w-2xl text-lg leading-relaxed text-[#dfd6c5] sm:text-xl"
-            style={{ fontFamily: "var(--font-serif-editorial)" }}
-          >
-            {project.blurb}
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            {project.live ? (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#e24433] px-5 py-2.5 text-xs font-bold tracking-[0.16em] text-[#f5efe2] uppercase transition-colors hover:bg-[#c83525]"
-              >
-                <span>Open live project</span>
-                <ArrowUpRight className="size-4" />
-              </a>
-            ) : null}
-            {project.repo ? (
-              <a
-                href={project.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#f5efe2]/30 px-5 py-2.5 text-xs font-bold tracking-[0.16em] text-[#f5efe2] uppercase transition-colors hover:border-[#f5efe2] hover:bg-[#f5efe2]/10"
-              >
-                <Github className="size-4" />
-                <span>View repository</span>
-              </a>
-            ) : null}
-          </div>
-        </header>
-
-        {/* Cream Editorial Body */}
-        <div
-          className="bg-[#f5efe2] px-6 py-10 text-[#121826] sm:px-12 sm:py-14"
-          style={{ fontFamily: "var(--font-serif-editorial)" }}
-        >
-          {/* Full Screenshot Frame */}
-          <figure className="overflow-hidden rounded-xl border border-[#121826]/20 bg-[#060b18] shadow-[10px_12px_0_rgba(18,24,38,0.12)]">
-            <img
-              src={project.image}
-              alt={`${project.name} application interface`}
-              className="w-full object-contain"
-            />
-          </figure>
-
-          <div className="mt-10 grid gap-8 border-t border-[#121826]/15 pt-8 md:grid-cols-3">
-            <div className="md:col-span-2">
-              <p className="font-sans text-xs font-bold tracking-[0.2em] text-[#dc3c2c] uppercase">
-                Overview &amp; Implementation
-              </p>
-              <p className="mt-3 text-lg leading-8 text-[#1e2433]">{project.blurb}</p>
-              <p className="mt-4 text-base leading-7 text-[#374151]">
-                Built and deployed cleanly using {project.tech.join(", ")} with live production
-                hosting and public source availability.
-              </p>
-            </div>
-
-            <div>
-              <p className="font-sans text-xs font-bold tracking-[0.2em] text-[#dc3c2c] uppercase">
-                Stack &amp; Tools
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-md border border-[#121826]/25 bg-[#ebe3d2] px-3 py-1 font-sans text-xs font-semibold text-[#121826]"
-                  >
-                    {t}
-                  </span>
-                ))}
+            {/* Screenshot on cream canvas */}
+            <figure className="relative flex items-center justify-center bg-[#f5efe2] p-4 sm:p-6 lg:order-2 lg:p-0">
+              <div className="flex w-full items-center justify-center lg:absolute lg:inset-8 lg:w-auto">
+                <img
+                  src={project.image}
+                  alt={`${project.name} application interface`}
+                  className="block max-h-[34vh] w-auto max-w-full rounded-lg border border-[#121826]/20 object-contain shadow-[8px_10px_0_rgba(18,24,38,0.12)] sm:max-h-[42vh] lg:max-h-full"
+                />
               </div>
-            </div>
-          </div>
+            </figure>
 
-          <div className="mt-10 border-t border-[#121826]/15 pt-8">
-            <div className="flex items-center gap-2 font-sans text-xs font-bold tracking-[0.2em] text-[#dc3c2c] uppercase">
-              <BarChart3 className="size-4" />
-              <span>{DATA_PROJECTS.name}</span>
-            </div>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              {DATA_PROJECTS.items.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-lg border border-[#121826]/15 bg-[#efe7d6] p-4"
-                >
-                  <p className="font-sans text-sm font-bold text-[#121826]">{item.title}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#374151]">{item.detail}</p>
-                  <p className="mt-2 font-sans text-xs font-semibold text-[#dc3c2c]">{item.year}</p>
+            {/* Project information */}
+            <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-8 lg:order-1 lg:min-h-0 lg:overflow-y-auto lg:px-10 lg:py-10">
+              <div className="flex items-center gap-3">
+                <span className="h-[2px] w-8 bg-[#e24433]" />
+                <span className="text-[11px] font-semibold tracking-[0.22em] text-[#e24433] uppercase">
+                  Case study · {pad(index + 1)}
+                </span>
+              </div>
+
+              <h2
+                className="mt-4 text-[2rem] leading-[1] tracking-wide text-[#f5efe2] uppercase sm:text-5xl lg:text-[3.25rem]"
+                style={{ fontFamily: "var(--font-condensed)" }}
+              >
+                {project.name}
+              </h2>
+
+              <p
+                className="mt-4 text-base leading-relaxed text-[#dfd6c5] sm:text-lg"
+                style={{ fontFamily: "var(--font-serif-editorial)" }}
+              >
+                {project.blurb}
+              </p>
+
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <p className="text-[11px] font-bold tracking-[0.2em] text-[#e24433] uppercase">
+                  Stack &amp; tools
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md border border-[#f5efe2]/20 bg-[#0c152d] px-2.5 py-1 text-xs font-semibold text-[#f5efe2]/90"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              {/* Laptop: actions pinned to the bottom of the info column */}
+              <div className="mt-auto hidden flex-wrap gap-3 pt-8 lg:flex">{actions}</div>
             </div>
           </div>
+        </div>
 
-          {/* Bottom back action so users can always return to the projects list */}
-          <div className="mt-12 flex justify-center border-t border-[#121826]/15 pt-8">
-            <button
-              type="button"
-              onClick={onClose}
-              className="inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-full bg-[#121826] px-6 py-2.5 font-sans text-xs font-bold tracking-[0.18em] text-[#f5efe2] uppercase transition-colors hover:bg-[#dc3c2c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dc3c2c]"
-            >
-              <ArrowLeft className="size-4" />
-              <span>Back to projects</span>
-            </button>
-          </div>
+        {/* Phone / tablet: actions fixed at the bottom of the panel, no scrolling needed */}
+        <div className="flex shrink-0 gap-3 border-t border-white/10 bg-[#060b18] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 lg:hidden">
+          {actions}
         </div>
       </div>
     </div>
@@ -172,12 +194,14 @@ export function Projects() {
   } | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [inView, setInView] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    setMounted(true);
     const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setPrefersReducedMotion(motionMq.matches);
     sync();
@@ -219,6 +243,16 @@ export function Projects() {
     [caseStudy],
   );
 
+  const navigateCaseStudy = useCallback((delta: number) => {
+    setCaseStudy((prev) => {
+      if (!prev) return prev;
+      const next = prev.index + delta;
+      const project = PROJECTS[next];
+      if (!project) return prev;
+      return { project, index: next };
+    });
+  }, []);
+
   useEffect(() => {
     if (!caseStudy) return;
     const prevOverflow = document.body.style.overflow;
@@ -228,6 +262,12 @@ export function Projects() {
       if (e.key === "Escape") {
         e.preventDefault();
         closeOverlays();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        navigateCaseStudy(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        navigateCaseStudy(-1);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -235,13 +275,14 @@ export function Projects() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [caseStudy, closeOverlays]);
+  }, [caseStudy, closeOverlays, navigateCaseStudy]);
 
+  const isCaseStudyOpen = caseStudy !== null;
   useEffect(() => {
-    if (caseStudy) {
+    if (isCaseStudyOpen) {
       window.requestAnimationFrame(() => closeButtonRef.current?.focus());
     }
-  }, [caseStudy]);
+  }, [isCaseStudyOpen]);
 
   const applyTilt = (e: MouseEvent<HTMLElement>) => {
     if (prefersReducedMotion) return;
@@ -375,18 +416,18 @@ export function Projects() {
                       <button
                         type="button"
                         onClick={() => openCaseStudy(proj, idx)}
-                        className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl bg-primary px-5 py-2 text-xs font-bold tracking-[0.16em] text-primary-foreground uppercase transition-colors hover:bg-primary/90"
+                        className="btn-magnetic btn-shine btn-arrow-slide inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl bg-primary px-5 py-2 text-xs font-bold tracking-[0.16em] text-primary-foreground uppercase transition-colors hover:bg-primary/90"
                       >
-                        Details <ArrowUpRight className="size-4" />
+                        Details <ArrowUpRight className="btn-arrow-icon size-4" />
                       </button>
                       {proj.live ? (
                         <a
                           href={proj.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-border bg-surface/70 px-5 py-2 text-xs font-bold tracking-[0.16em] text-foreground uppercase transition-colors hover:bg-surface-2"
+                          className="btn-magnetic btn-arrow-slide inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-border bg-surface/70 px-5 py-2 text-xs font-bold tracking-[0.16em] text-foreground uppercase transition-colors hover:bg-surface-2"
                         >
-                          <ArrowUpRight className="size-4" />
+                          <ArrowUpRight className="btn-arrow-icon size-4" />
                           Demo
                         </a>
                       ) : null}
@@ -395,7 +436,7 @@ export function Projects() {
                           href={proj.repo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-border bg-surface/70 px-5 py-2 text-xs font-bold tracking-[0.16em] text-foreground uppercase transition-colors hover:bg-surface-2"
+                          className="btn-magnetic inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-border bg-surface/70 px-5 py-2 text-xs font-bold tracking-[0.16em] text-foreground uppercase transition-colors hover:bg-surface-2"
                         >
                           <Github className="size-4" />
                           Code
@@ -407,19 +448,54 @@ export function Projects() {
               </div>
             ))}
           </div>
+
+          {/* Data analytics & ML work (shown once here instead of inside every case study) */}
+          <div className="mt-12 rounded-3xl border border-border bg-surface-2/40 p-6 sm:p-8">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-primary-glow uppercase">
+              <BarChart3 className="size-4" />
+              <span>{DATA_PROJECTS.name}</span>
+            </div>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {DATA_PROJECTS.items.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-border bg-surface/70 p-5"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="font-display text-base font-semibold text-foreground">
+                      {item.title}
+                    </p>
+                    <span className="shrink-0 text-xs font-semibold text-primary-glow tabular-nums">
+                      {item.year}
+                    </span>
+                  </div>
+                  <p
+                    className="mt-2 text-sm leading-relaxed text-muted-foreground"
+                    style={{ fontFamily: "var(--font-serif-editorial)" }}
+                  >
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Full Case Study Page Overlay (Dark Navy Header + Cream Editorial Body) */}
-      {caseStudy ? (
-        <CaseStudyModal
-          project={caseStudy.project}
-          index={caseStudy.index}
-          total={PROJECTS.length}
-          onClose={closeOverlays}
-          closeButtonRef={closeButtonRef}
-        />
-      ) : null}
+      {/* Full Case Study Page Overlay (portaled above navbar & rail) */}
+      {mounted && caseStudy
+        ? createPortal(
+            <CaseStudyModal
+              project={caseStudy.project}
+              index={caseStudy.index}
+              total={PROJECTS.length}
+              onClose={closeOverlays}
+              onNavigate={navigateCaseStudy}
+              closeButtonRef={closeButtonRef}
+            />,
+            document.body,
+          )
+        : null}
     </section>
   );
 }

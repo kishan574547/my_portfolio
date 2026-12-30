@@ -219,15 +219,15 @@ export function FeaturedProject() {
                         href={FEATURED.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                        className="btn-magnetic btn-shine btn-arrow-slide inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                       >
-                        Live demo <ArrowUpRight className="size-4" />
+                        Live demo <ArrowUpRight className="btn-arrow-icon size-4" />
                       </a>
                       <a
                         href={FEATURED.repo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border bg-surface/70 px-5 py-3 text-sm font-semibold transition-colors hover:bg-surface-2"
+                        className="btn-magnetic inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border bg-surface/70 px-5 py-3 text-sm font-semibold transition-colors hover:bg-surface-2"
                       >
                         <Github className="size-4" /> View code
                       </a>

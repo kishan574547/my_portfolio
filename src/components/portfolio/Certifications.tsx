@@ -1,6 +1,7 @@
 import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { CERTIFICATES, type Certificate } from "@/data/portfolio";
 import { useScrollState } from "./ScrollContext";
 
@@ -262,7 +263,7 @@ export function Certifications() {
     <section
       id="certifications"
       aria-label="Certifications"
-      className={`relative -ml-6 mt-16 w-[calc(100%+1.5rem)] min-[900px]:-ml-28 min-[900px]:mt-20 min-[900px]:w-[calc(100%+7rem)] overflow-hidden bg-[var(--cert-bg)] text-[var(--cert-fg)] ${
+      className={`relative mt-16 w-full min-[900px]:-ml-24 min-[900px]:mt-20 min-[900px]:w-[calc(100%+6rem)] overflow-hidden bg-[var(--cert-bg)] text-[var(--cert-fg)] ${
         showFallbackGrid ? "min-h-screen" : "h-[100svh] min-h-[640px]"
       }`}
     >
@@ -339,10 +340,10 @@ export function Certifications() {
                     <button
                       type="button"
                       onClick={() => openCertificate(activeCert, displayIndex)}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[color-mix(in_oklab,var(--cert-accent)_35%,transparent)] bg-[color-mix(in_oklab,var(--cert-card)_90%,transparent)] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] text-[var(--cert-fg)] backdrop-blur-md transition-colors hover:border-[color-mix(in_oklab,var(--cert-accent)_70%,transparent)] hover:bg-[var(--cert-card)] sm:text-sm"
+                      className="btn-magnetic btn-arrow-slide inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[color-mix(in_oklab,var(--cert-accent)_35%,transparent)] bg-[color-mix(in_oklab,var(--cert-card)_90%,transparent)] px-5 py-2.5 text-xs font-semibold tracking-[0.06em] text-[var(--cert-fg)] backdrop-blur-md transition-colors hover:border-[color-mix(in_oklab,var(--cert-accent)_70%,transparent)] hover:bg-[var(--cert-card)] sm:text-sm"
                     >
                       <span>View certificate</span>
-                      <ArrowUpRight className="size-4 text-[var(--cert-accent)]" />
+                      <ArrowUpRight className="btn-arrow-icon size-4 text-[var(--cert-accent)]" />
                     </button>
 
                     <div className="flex items-center gap-2 sm:hidden">
@@ -397,114 +398,138 @@ export function Certifications() {
         </>
       )}
 
-      {/* Sub-1-second 5-line stacked kinetic click transition (without glow) */}
-      {transitionCert ? (
-        <div
-          aria-hidden="true"
-          data-cert-transition="true"
-          className="fixed inset-0 z-[80] flex flex-col justify-between overflow-hidden bg-[#040917] px-3 py-8 select-none sm:px-8 sm:py-10"
-        >
-          <style>{`
-            @keyframes certTitleLineIn {
-              0% {
-                opacity: 0;
-                transform: translate3d(var(--shift-from, -24px), 12px, 0);
-              }
-              45% {
-                opacity: var(--line-opacity, 1);
-                transform: translate3d(0, 0, 0);
-              }
-              100% {
-                opacity: var(--line-opacity-end, var(--line-opacity, 1));
-                transform: translate3d(var(--shift-to, 10px), 0, 0);
-              }
-            }
-          `}</style>
-          {[0, 1, 2, 3, 4].map((row) => {
-            const isCenter = row === 2;
-            const isInner = row === 1 || row === 3;
-            const opacity = isCenter ? 1 : isInner ? 0.34 : 0.14;
-            const shiftFrom = row % 2 === 0 ? "-24px" : "24px";
-            const shiftTo = row % 2 === 0 ? "10px" : "-10px";
-
-            return (
-              <div key={row} className="flex flex-1 items-center justify-center overflow-hidden">
-                <span
-                  className={`block whitespace-nowrap text-center font-display font-bold tracking-tight uppercase leading-[0.95] ${getTransitionTitleSizeClass(
-                    transitionCert.cert.title,
-                  )} ${
-                    isCenter
-                      ? "text-white"
-                      : isInner
-                        ? "text-sky-200/80"
-                        : "text-transparent [-webkit-text-stroke:1px_rgba(186,230,253,0.45)]"
-                  }`}
-                  style={
-                    {
-                      "--line-opacity": String(opacity),
-                      "--line-opacity-end": String(isCenter ? 1 : opacity * 0.85),
-                      "--shift-from": shiftFrom,
-                      "--shift-to": shiftTo,
-                      animation: `certTitleLineIn ${TRANSITION_DURATION_MS}ms cubic-bezier(0.16, 1, 0.3, 1) ${
-                        row * 30
-                      }ms both`,
-                    } as React.CSSProperties
+      {/* Sub-1-second 5-line stacked kinetic click transition (portaled above header/rail) */}
+      {mounted && transitionCert
+        ? createPortal(
+            <div
+              aria-hidden="true"
+              data-cert-transition="true"
+              className="fixed inset-0 z-[115] flex flex-col justify-between overflow-hidden bg-[#040917] px-3 py-8 select-none sm:px-8 sm:py-10"
+            >
+              <style>{`
+                @keyframes certTitleLineIn {
+                  0% {
+                    opacity: 0;
+                    transform: translate3d(var(--shift-from, -24px), 12px, 0);
                   }
+                  45% {
+                    opacity: var(--line-opacity, 1);
+                    transform: translate3d(0, 0, 0);
+                  }
+                  100% {
+                    opacity: var(--line-opacity-end, var(--line-opacity, 1));
+                    transform: translate3d(var(--shift-to, 10px), 0, 0);
+                  }
+                }
+              `}</style>
+              {[0, 1, 2, 3, 4].map((row) => {
+                const isCenter = row === 2;
+                const isInner = row === 1 || row === 3;
+                const opacity = isCenter ? 1 : isInner ? 0.34 : 0.14;
+                const shiftFrom = row % 2 === 0 ? "-24px" : "24px";
+                const shiftTo = row % 2 === 0 ? "10px" : "-10px";
+
+                return (
+                  <div
+                    key={row}
+                    className="flex flex-1 items-center justify-center overflow-hidden"
+                  >
+                    <span
+                      className={`block whitespace-nowrap text-center font-display font-bold tracking-tight uppercase leading-[0.95] ${getTransitionTitleSizeClass(
+                        transitionCert.cert.title,
+                      )} ${
+                        isCenter
+                          ? "text-white"
+                          : isInner
+                            ? "text-sky-200/80"
+                            : "text-transparent [-webkit-text-stroke:1px_rgba(186,230,253,0.45)]"
+                      }`}
+                      style={
+                        {
+                          "--line-opacity": String(opacity),
+                          "--line-opacity-end": String(isCenter ? 1 : opacity * 0.85),
+                          "--shift-from": shiftFrom,
+                          "--shift-to": shiftTo,
+                          animation: `certTitleLineIn ${TRANSITION_DURATION_MS}ms cubic-bezier(0.16, 1, 0.3, 1) ${
+                            row * 30
+                          }ms both`,
+                        } as React.CSSProperties
+                      }
+                    >
+                      {transitionCert.cert.title}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>,
+            document.body,
+          )
+        : null}
+
+      {/* Full certificate detail modal (portaled to body above navbar & rail, with dedicated top Back bar) */}
+      {mounted && detailCert
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={detailCert.cert.title}
+              onClick={closeAllOverlays}
+              className="fixed inset-0 z-[120] flex flex-col bg-[#040814]/96 backdrop-blur-xl"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between gap-4 border-b border-sky-200/10 px-4 py-3.5 sm:px-8 sm:py-4"
+              >
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={closeAllOverlays}
+                  aria-label="Back to certifications"
+                  className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-sky-200/25 bg-[#0b1533] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-md transition-colors hover:border-sky-300/65 hover:bg-[#13234f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
                 >
-                  {transitionCert.cert.title}
+                  <ArrowLeft className="size-4" />
+                  <span>Back</span>
+                </button>
+
+                <span className="text-xs font-semibold tracking-[0.2em] text-sky-300/85 uppercase tabular-nums">
+                  {detailCert.index + 1} / {CERTIFICATES.length}
                 </span>
+
+                <button
+                  type="button"
+                  onClick={closeAllOverlays}
+                  aria-label="Close certificate view"
+                  className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-sky-200/25 bg-[#0b1533] text-white shadow-md transition-colors hover:border-sky-300/65 hover:bg-[#13234f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                >
+                  <X className="size-4" />
+                </button>
               </div>
-            );
-          })}
-        </div>
-      ) : null}
 
-      {/* Full certificate detail modal */}
-      {detailCert ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={detailCert.cert.title}
-          onClick={closeAllOverlays}
-          className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#040814]/95 p-4 backdrop-blur-xl sm:p-8"
-        >
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={closeAllOverlays}
-            aria-label="Close certificate view"
-            className="absolute top-4 right-4 z-10 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-sky-200/25 bg-[#0b1533]/90 px-4 text-xs font-semibold tracking-wider text-white uppercase shadow-lg backdrop-blur transition-colors hover:border-sky-200/60 hover:bg-[#13234f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 sm:top-6 sm:right-6"
-          >
-            <X className="size-4" />
-            <span className="hidden sm:inline">Close</span>
-          </button>
+              <figure
+                onClick={(e) => e.stopPropagation()}
+                className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-5 sm:px-8 sm:py-6"
+              >
+                <div className="flex min-h-0 w-full flex-1 items-center justify-center">
+                  <img
+                    src={detailCert.cert.image}
+                    alt={`${detailCert.cert.title} certificate from ${detailCert.cert.issuer}`}
+                    className="max-h-[64vh] w-auto max-w-full rounded-xl border border-sky-200/20 bg-[#070f26] object-contain shadow-2xl sm:max-h-[70vh]"
+                  />
+                </div>
 
-          <figure
-            onClick={(e) => e.stopPropagation()}
-            className="flex max-h-full w-full max-w-5xl flex-col items-center justify-center"
-          >
-            <div className="flex max-h-[70vh] w-full items-center justify-center sm:max-h-[76vh]">
-              <img
-                src={detailCert.cert.image}
-                alt={`${detailCert.cert.title} certificate from ${detailCert.cert.issuer}`}
-                className="max-h-[70vh] w-auto max-w-full rounded-xl border border-sky-200/20 bg-[#070f26] object-contain shadow-2xl sm:max-h-[76vh]"
-              />
-            </div>
-
-            <figcaption className="mt-5 max-w-2xl text-center">
-              <p className="text-xs font-semibold tracking-[0.2em] text-sky-300/80 uppercase tabular-nums">
-                {detailCert.index + 1} / {CERTIFICATES.length}
-              </p>
-              <h3 className="mt-1.5 font-display text-base font-bold text-white sm:text-xl">
-                {detailCert.cert.title}
-              </h3>
-              <p className="mt-1 text-xs text-slate-300/85 sm:text-sm">
-                {detailCert.cert.issuer} · {detailCert.cert.date}
-              </p>
-            </figcaption>
-          </figure>
-        </div>
-      ) : null}
+                <figcaption className="mt-4 max-w-2xl shrink-0 text-center">
+                  <h3 className="font-display text-base font-bold text-white sm:text-xl">
+                    {detailCert.cert.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-300/85 sm:text-sm">
+                    {detailCert.cert.issuer} · {detailCert.cert.date}
+                  </p>
+                </figcaption>
+              </figure>
+            </div>,
+            document.body,
+          )
+        : null}
     </section>
   );
 }

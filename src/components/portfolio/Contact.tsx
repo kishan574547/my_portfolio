@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { CopyEmailButton } from "./CopyEmailButton";
 import { Reveal, SectionHeading } from "./ui-bits";
 import { toast } from "sonner";
 
@@ -131,7 +132,7 @@ export function Contact() {
                   <div>
                     <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary-glow uppercase tracking-wider">
                       <span className="size-2 rounded-full bg-emerald-400" />
-                      Open to 2027 placements &amp; internships
+                      Open to placements &amp; internships
                     </span>
 
                     <h2 className="mt-4 text-2xl font-bold sm:text-3xl lg:text-4xl text-foreground leading-tight">
@@ -148,27 +149,30 @@ export function Contact() {
                   {/* Info Cards */}
                   <div className="space-y-3 pt-2">
                     {/* Email Card */}
-                    <a
-                      href={`mailto:${PROFILE.email}`}
-                      className="glass-panel group flex items-center justify-between rounded-2xl p-3.5 sm:p-4 gap-3 transition-colors hover:border-primary/60 hover:bg-surface-2/80"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2/80 text-primary-glow shadow-sm">
-                          <Mail className="size-5" />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
-                            Email
-                          </p>
-                          <p className="truncate text-xs sm:text-sm font-bold text-foreground group-hover:text-primary-glow transition-colors">
-                            {PROFILE.email}
-                          </p>
+                    <div className="glass-panel group flex items-center justify-between rounded-2xl p-3.5 sm:p-4 gap-3 transition-colors hover:border-primary/60 hover:bg-surface-2/80">
+                      <a
+                        href={`mailto:${PROFILE.email}`}
+                        className="flex min-w-0 flex-1 items-center justify-between gap-3"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-surface-2/80 text-primary-glow shadow-sm">
+                            <Mail className="size-5" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                              Email
+                            </p>
+                            <p className="truncate text-xs sm:text-sm font-bold text-foreground group-hover:text-primary-glow transition-colors">
+                              {PROFILE.email}
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary-glow transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                        Send <ExternalLink className="size-3" />
-                      </span>
-                    </a>
+                        <span className="btn-arrow-slide inline-flex shrink-0 items-center gap-1 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary-glow transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                          Send <ExternalLink className="btn-arrow-icon size-3" />
+                        </span>
+                      </a>
+                      <CopyEmailButton email={PROFILE.email} />
+                    </div>
 
                     {/* Phone Card */}
                     <a
@@ -356,7 +360,7 @@ export function Contact() {
                         id="contact-submit-btn"
                         type="submit"
                         disabled={status === "submitting"}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
+                        className="btn-magnetic btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
                       >
                         {status === "submitting" ? (
                           <>
@@ -379,7 +383,7 @@ export function Contact() {
                             ? `${formData.message}\n\nFrom ${formData.name || "Visitor"}`
                             : "",
                         )}`}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2/60 px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-surface-2"
+                        className="btn-magnetic w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-border bg-surface-2/60 px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-surface-2"
                       >
                         <Mail className="size-4 text-primary-glow" />
                         Open in email app

@@ -98,13 +98,14 @@ export function ScrollStateProvider({ children }: { children: ReactNode }) {
       for (let i = 0; i < secEls.length; i++) {
         const el = secEls[i];
         if (!el) continue;
-        if (el.offsetTop + HEADING_OFFSET <= probeY) {
+        const absTop = el.getBoundingClientRect().top + sy;
+        if (absTop + HEADING_OFFSET <= probeY) {
           activeIdx = i;
         }
       }
 
       // If near the bottom of the page, activate last section
-      if (sy >= maxScroll - 24) {
+      if (maxScroll > 120 && sy >= maxScroll - 24) {
         activeIdx = PORTFOLIO_SECTIONS.length - 1;
       }
 
@@ -116,7 +117,10 @@ export function ScrollStateProvider({ children }: { children: ReactNode }) {
         if (idx === 0) return 0;
         const el = document.getElementById(st.targetSectionId);
         return el
-          ? Math.min(maxScroll, Math.max(0, el.offsetTop + HEADING_OFFSET - vh * 0.28))
+          ? Math.min(
+              maxScroll,
+              Math.max(0, el.getBoundingClientRect().top + sy + HEADING_OFFSET - vh * 0.28),
+            )
           : (idx / 4) * maxScroll;
       });
 

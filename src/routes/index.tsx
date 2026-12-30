@@ -12,7 +12,8 @@ import { Certifications } from "@/components/portfolio/Certifications";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
 import { ScrollStateProvider } from "@/components/portfolio/ScrollContext";
-import { WorkflowStepper } from "@/components/portfolio/WorkflowStepper";
+import { IconRail } from "@/components/portfolio/IconRail";
+import { ButtonEffects } from "@/components/portfolio/ButtonEffects";
 import { SectionReveal } from "@/components/portfolio/ui-bits";
 
 const title = "Nellaballi Kishan Kumar — AI & Full-Stack Developer";
@@ -55,13 +56,14 @@ function Portfolio() {
         <AmbientBackdrop />
         <CustomCursor />
         <Preloader />
+        <ButtonEffects />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Nav />
-        <WorkflowStepper />
-        <main className="relative z-10 pl-6 min-[900px]:pl-28">
+        <IconRail />
+        <main className="relative z-10 pl-0 min-[900px]:pl-24">
           <Hero />
           <SectionReveal>
             <About />
