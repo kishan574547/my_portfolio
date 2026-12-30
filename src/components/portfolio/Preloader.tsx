@@ -494,19 +494,19 @@ export function Preloader() {
           </div>
 
           {/* Lower Horizon Stage: "to my portfolio", Mode Launch Buttons & Live Accent Swatches */}
-          <div className="welcome-below pointer-events-none absolute inset-x-0 top-1/2 flex flex-col items-center px-4 pt-4 sm:pt-6">
+          <div className="welcome-below pointer-events-none absolute inset-x-0 top-1/2 flex flex-col items-center px-4 pt-3.5 sm:pt-5">
             <p
-              className="welcome-subtitle flex items-center gap-3 sm:gap-5"
+              className="welcome-subtitle flex items-center gap-3.5 sm:gap-6"
               style={delay(SUBTITLE_DELAY_MS)}
             >
-              <span className="welcome-rule welcome-rule--left h-px w-10 sm:w-20" />
+              <span className="welcome-rule welcome-rule--left h-px w-12 sm:w-24 md:w-28" />
               <span
-                className="text-xl tracking-wide text-[#f5efe2]/95 italic sm:text-3xl"
+                className="text-2xl leading-tight tracking-wide text-[#f5efe2]/95 italic sm:text-4xl md:text-[2.6rem]"
                 style={{ fontFamily: "var(--font-serif-editorial)" }}
               >
                 to my portfolio
               </span>
-              <span className="welcome-rule welcome-rule--right h-px w-10 sm:w-20" />
+              <span className="welcome-rule welcome-rule--right h-px w-12 sm:w-24 md:w-28" />
             </p>
 
             {/* Interactive Controls Pod (pauses auto-enter while hovered) */}
@@ -514,7 +514,7 @@ export function Preloader() {
               onMouseEnter={() => setControlsHovered(true)}
               onMouseLeave={() => setControlsHovered(false)}
               onClick={(e) => e.stopPropagation()}
-              className="pointer-events-auto mt-4 flex flex-col items-center sm:mt-5"
+              className="pointer-events-auto mt-3.5 flex flex-col items-center sm:mt-4"
             >
               <div
                 className="welcome-fade-up flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5"
